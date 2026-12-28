@@ -1,0 +1,7 @@
+duckdb
+geopandas>=1.0
+shapely
+pyogrio
+pandas
+requests
+osm2geojson
