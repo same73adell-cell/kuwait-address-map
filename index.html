@@ -892,6 +892,57 @@ html[data-theme="dark"] .amiss{color:#f0b26b}
   #covPill .fig{display:block;font-size:10px;margin-top:1px}
   .covbig b{font-size:19px}
 }
+/* ---------- v3.11: the address assistant ---------- */
+.aa-box{border:1.5px solid color-mix(in srgb,var(--green) 34%,var(--line));border-radius:12px;background:var(--green-soft);padding:9px 10px;margin:0 0 9px}
+html[data-theme="dark"] .aa-box{background:rgba(14,124,102,.14);border-color:rgba(78,208,176,.34)}
+.aa-box .aa-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+.aa-box .aa-h b{font-size:12.5px;font-weight:800;color:var(--green)}
+html[data-theme="dark"] .aa-box .aa-h b{color:#5fd7b9}
+.aa-box .aa-h button{padding:3px 9px;font-size:10.5px;font-weight:800;border-radius:999px;border-color:color-mix(in srgb,var(--green) 45%,transparent);background:var(--panel);color:var(--green);white-space:nowrap}
+html[data-theme="dark"] .aa-box .aa-h button{color:#5fd7b9}
+/* the address is a row of isolated parts, laid out left to right in the order the parts are
+   given: a part written in Arabic can never be reordered across the parts around it */
+.aa-code{display:flex;flex-wrap:wrap;align-items:baseline;direction:ltr;margin:0;padding:8px 9px;border-radius:9px;border:1px dashed color-mix(in srgb,var(--green) 40%,var(--line));background:var(--panel);font:12.5px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;text-align:left;color:var(--ink)}
+.aa-code span{unicode-bidi:isolate;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;min-width:0}
+.aa-code span:not(:last-child):after{content:","}
+.aa-code span{margin-inline-end:5px}
+.aa-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aa-act button{padding:5px 10px;font-size:11px;font-weight:800;border-radius:999px}
+.aa-out{font-size:11.5px;font-weight:700;color:var(--ink-2);margin-top:6px;line-height:1.6}
+.aa-out.err{color:#c0392b}
+html[data-theme="dark"] .aa-out.err{color:#ff7b6b}
+.aa-kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dashed var(--line-2);font-size:12px;font-weight:600}
+.aa-kv:last-child{border-bottom:0}
+.aa-kv span{color:var(--muted)}
+.aa-kv code{font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.55;direction:rtl;unicode-bidi:isolate;text-align:start;font-variant-numeric:tabular-nums;color:var(--ink);word-break:normal;overflow-wrap:break-word;background:none;border:0;padding:0;min-width:0}
+.aa-sub{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:10px 0 3px}
+[dir="rtl"] .aa-sub{letter-spacing:0;font-size:11px;text-transform:none}
+.aa-div{border:0;border-top:1px solid var(--line);margin:11px 0}
+.aa-miss{margin:3px 0 0;padding:0;list-style:none;font-size:11.5px;line-height:1.65;font-weight:600;color:var(--ink-2)}
+.aa-miss li{position:relative;padding:2px 0 2px 12px}
+.aa-miss li:before{content:"";position:absolute;top:9px;left:2px;width:4px;height:4px;border-radius:50%;background:var(--amber)}
+[dir="rtl"] .aa-miss li{padding:2px 12px 2px 0}
+[dir="rtl"] .aa-miss li:before{left:auto;right:2px}
+.aa-ok{font-size:11.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:8px;padding:6px 8px;line-height:1.55}
+html[data-theme="dark"] .aa-ok{background:rgba(14,124,102,.16);color:#5fd7b9}
+.aa-daily{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.aa-days{font-size:13px;font-weight:800;color:var(--green);margin:1px 0 0;line-height:1.5}
+html[data-theme="dark"] .aa-days{color:#5fd7b9}
+.aa-days small{font-size:10.5px;font-weight:700;color:var(--muted);margin-inline-start:5px}
+.aa-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.aa-date{background:var(--green-soft);color:var(--green);border-radius:8px;padding:5px 3px;text-align:center;line-height:1.25;font-weight:800}
+html[data-theme="dark"] .aa-date{background:rgba(14,124,102,.18);color:#5fd7b9}
+.aa-date b{display:block;font-size:11.5px;font-variant-numeric:tabular-nums}
+.aa-date span{display:block;font-size:10px;font-weight:700;opacity:.85}
+.aa-pct{display:flex;align-items:baseline;gap:8px;margin:2px 0 3px}
+.aa-pct b{font-size:24px;font-weight:800;letter-spacing:-.6px;color:var(--green);font-variant-numeric:tabular-nums;line-height:1}
+html[data-theme="dark"] .aa-pct b{color:#5fd7b9}
+.aa-pct span{font-size:11.5px;font-weight:700;color:var(--ink-2);flex:1;min-width:0;line-height:1.45}
+.aa-why{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.5}
+.aa-note{font-size:10.5px;line-height:1.6;font-weight:600;color:var(--muted);margin-top:9px}
+.aa-empty{font-size:12px;font-weight:600;color:var(--muted);line-height:1.65}
+#aaAns[dir="ltr"] .aa-kv code{direction:ltr}
+#aaCard .btnrow{margin-top:10px}
 </style>
 </head>
 <body>
@@ -902,7 +953,7 @@ html[data-theme="dark"] .amiss{color:#f0b26b}
         <div id="logoWrap"><img id="logo" alt="IW EXPRESS" src="data:image/png;base64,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"></div>
         <div id="titles">
           <h1 data-i18n="title">IW MAP FINDER</h1>
-          <p><span id="ver">v3.10</span> · <span data-i18n="sub">OpenStreetMap · free · no account</span></p>
+          <p><span id="ver">v3.11</span> · <span data-i18n="sub">OpenStreetMap · free · no account</span></p>
         </div>
         <div class="toggles">
           <div class="seg" id="langSeg">
@@ -957,6 +1008,11 @@ html[data-theme="dark"] .amiss{color:#f0b26b}
         <div class="note" id="checkDetail"></div>
         <div class="status" id="jaddaLine"></div>
         <div class="note" data-i18n="checkNote">This says whether the number is in the open map data. It is not a PACI or company confirmation, and a missing number does not mean the address is wrong.</div>
+      </div>
+
+      <div class="card" id="aaCard">
+        <h2 data-i18n="aaSec">Address assistant</h2>
+        <div id="aaAns" dir="rtl"><div class="aa-empty">…</div></div>
       </div>
 
       <div class="card">
@@ -1060,6 +1116,7 @@ html[data-theme="dark"] .amiss{color:#f0b26b}
         <div class="note" data-i18n="aboutNote">Data © OpenStreetMap contributors (ODbL) and © Overture Maps Foundation (ODbL). Address search uses the free public Overpass API; address reading uses the free public Nominatim API. Both are shared volunteer services: results are cached here and queried one request at a time.</div>
         <details class="chg"><summary data-i18n="chgTitle">Changelog</summary>
           <ul class="chglist">
+            <li><b>v3.11</b><span data-i18n="chg311">The page now answers an address itself. A new card under the address check prints the answer in the shape of the address prompt: «العنوان بعد المراجعة» with the standardized English address alone in a code block, the area and governorate in Arabic and English, the seven components, every part that is missing or unverified named one by one, the confidence this page already computes, and the delivery line — «التوصيل: يوميًا – كل أيام الأسبوع» for an area the company table does not name, and the fixed days plus the next 21 days in a three-column grid for the 13 areas it does. One copy button beside the heading copies the address, which is what gets pasted into the shipment, and the landmark the customer gave now sits inside the address line where a landmark reads, with the leading words that only repeat the area or the street trimmed off and nothing translated. The answer is in Arabic in the Arabic interface and in English in the English one, same structure and same honesty lines, with the standardized address in English in both. Three fallbacks are added for what the data does not cover, each on demand and each labelled for what it is: the centre of the derived block polygon when the address reaches a block but not a house, a point he places himself on the map (saved with the shipment number, marked manual in the CSV, and put back on reload), and an OpenStreetMap street lookup that runs only when he asks for it, one request at a time, never faster than one a second, without the house number in the query, and that says plainly when OpenStreetMap has nothing rather than estimating. Every line is read from a file the page already ships or from a request he made himself; nothing is modelled, and where the data cannot support a line the line says so.</span></li>
             <li><b>v3.10</b><span data-i18n="chg310">The area name matching is fixed for the names the PACI set spells differently, so the address check answers for 17 areas it used to ignore - Ahmadi, Kuwait City's neighbours like Abdullah Al-Salem, Jaber Al-Ahmad, Saad Al Abdullah, Sabah Al-Salem University and Sabah Al Ahmad among them. A name is only mapped when it is the same place under another spelling or official name, and where the PACI set splits one place into parts every part is attached and named. Umm Al Hayman and South Abdullah Al-Mubarak get a boundary from this page's own OpenStreetMap area file, so the page recognises them; Al-Mutlaa stays recognised by name only, because no boundary for it exists in any file this page ships. Where an area is recognised but the address data holds no records for it, the check says exactly that instead of implying the address is wrong.</span></li>
             <li><b>v3.9.1</b><span data-i18n="chg391">The delivery schedule no longer loads with the page. It is fetched and built the first time its panel is opened, for the area in view, and rebuilt only when the area in view changes. v3.9 asked for the file while the page was still loading and then kept re-entering its own render, so the browser reported the page unresponsive; that is fixed. The address check, the جادة level and the map are unchanged.</span></li>
             <li><b>v3.9</b><span data-i18n="chg39">Jadda is now a level of its own. جادة has its own box beside block and street, and its own line in the address check: whether this جادة exists in the area, whether it is in this block, and whether the house number is in the جادة's own records. The numbers are read out of the street names the address data already holds, so nothing is invented, and a house number found in the جادة records is always labelled as coming from there: it is weaker evidence than a street match, and the two are never merged into one claim. A جادة inside a street name (شارع 12 جادة 3, شارع أبو ذر الغفاري جادة 1) still counts once, as that street. The delivery schedule for the area in view is added too: the fixed days the company table gives 17 areas, daily for the rest, the next dates, and the entry-permit note where the table has it. It is the company schedule carried over from the extension, not a PACI fact, and it can be switched off with one flag or ?sched=0.</span></li>
@@ -1272,6 +1329,13 @@ const I18N = {
     covSaySparse:'What this cannot tell you: almost no buildings in {a} carry an address point, so a house number that is missing here says nothing about whether the address exists.',
     covSayNoBlocks:'What this cannot tell you: no block number is recorded for {a} in this data, so a block cannot be checked here at all. The addresses that do exist are still real.',
     covFail:'The coverage file could not be loaded. It is a file next to the page, so this works from the web link but not from a file opened on its own. The map and the pin still work.',
+    aaSec:'Address assistant',
+    aaSub:'The page answers the address itself, from its own files, in the shape of your address prompt: the reviewed address, the area and governorate, the components, what is missing, the confidence, and the delivery schedule. The answer follows the interface language and the address stays in English. No ChatGPT, no network call, nothing invented.',
+    aaEmpty:'Paste an address above, or pick the area, block and street. The answer appears here.',
+    aaCopyAddr:'Copy address',
+    aaCopyAll:'Copy the whole answer',
+    aaSrcNote:'Every line comes from a file this page ships: the address index (OpenStreetMap addresses, ODbL), the PACI 2023 area boundaries via Kuwait GeoHub, the block table (PACI-derived through the OSM import, not official boundaries), and the company delivery table carried from the IW Express Panel extension. The answer uses no landmark data, no live service and no model: nothing in it is generated or guessed.',
+    chg311:'The page now answers an address itself. A new card under the address check prints the answer in the shape of the address prompt: «العنوان بعد المراجعة» with the standardized English address alone in a code block, the area and governorate in Arabic and English, the seven components, every part that is missing or unverified named one by one, the confidence this page already computes, and the delivery line — «التوصيل: يوميًا – كل أيام الأسبوع» for an area the company table does not name, and the fixed days plus the next 21 days in a three-column grid for the 13 areas it does. One copy button beside the heading copies the address, which is what gets pasted into the shipment, and the landmark the customer gave now sits inside the address line where a landmark reads, with the leading words that only repeat the area or the street trimmed off and nothing translated. The answer is in Arabic in the Arabic interface and in English in the English one, same structure and same honesty lines, with the standardized address in English in both. Three fallbacks are added for what the data does not cover, each on demand and each labelled for what it is: the centre of the derived block polygon when the address reaches a block but not a house, a point he places himself on the map (saved with the shipment number, marked manual in the CSV, and put back on reload), and an OpenStreetMap street lookup that runs only when he asks for it, one request at a time, never faster than one a second, without the house number in the query, and that says plainly when OpenStreetMap has nothing rather than estimating. Every line is read from a file the page already ships or from a request he made himself; nothing is modelled, and where the data cannot support a line the line says so. Two long-standing picker bugs are fixed with it: a block, street, جادة or house number left over from the previous address is now cleared, so neither the check nor the answer can read a value the new address never carried.',
     chg310:'The area name matching is fixed for the names the PACI set spells differently, so the address check answers for 17 areas it used to ignore - Ahmadi, Kuwait City\'s neighbours like Abdullah Al-Salem, Jaber Al-Ahmad, Saad Al Abdullah, Sabah Al-Salem University and Sabah Al Ahmad among them. A name is only mapped when it is the same place under another spelling or official name, and where the PACI set splits one place into parts every part is attached and named. Umm Al Hayman and South Abdullah Al-Mubarak get a boundary from this page\'s own OpenStreetMap area file, so the page recognises them; Al-Mutlaa stays recognised by name only, because no boundary for it exists in any file this page ships. Where an area is recognised but the address data holds no records for it, the check says exactly that instead of implying the address is wrong.',
     chg391:'The delivery schedule no longer loads with the page. It is fetched and built the first time its panel is opened, for the area in view, and rebuilt only when the area in view changes. v3.9 asked for the file while the page was still loading and then kept re-entering its own render, so the browser reported the page unresponsive; that is fixed. The address check, the جادة level and the map are unchanged.',
     chg39:'Jadda is now a level of its own. جادة has its own box beside block and street, and its own line in the address check: whether this جادة exists in the area, whether it is in this block, and whether the house number is in the جادة\'s own records. The numbers are read out of the street names the address data already holds, so nothing is invented, and a house number found in the جادة records is always labelled as coming from there: it is weaker evidence than a street match, and the two are never merged into one claim. A جادة inside a street name (شارع 12 جادة 3, شارع أبو ذر الغفاري جادة 1) still counts once, as that street. The delivery schedule for the area in view is added too: the fixed days the company table gives 17 areas, daily for the rest, the next dates, and the entry-permit note where the table has it. It is the company schedule carried over from the extension, not a PACI fact, and it can be switched off with one flag or ?sched=0.',
@@ -1399,6 +1463,9 @@ const I18N = {
     scV3:'The street is there; the house number is not confirmed',
     scV4:'Weak: the data does not confirm this address',
     scV5:'Area not recognised',
+    scVBlock:'Block confirmed in the data; street and house number not checked',
+    scVStreet:'Street confirmed in the data; house number not checked',
+    scVArea:'Area confirmed in the data; block, street and house number not checked',
     scNote:'This score is computed from the open map data this page holds. It is not a PACI or company confirmation, and a missing number does not mean the address is wrong.',
     scPinOne:'Pinned the one building the data gives for this address.',
     scPinMany:'{n} buildings carry this number: all are shown, none is chosen.',
@@ -1529,6 +1596,13 @@ const I18N = {
     covSaySparse:'اللي البيانات دي مش بتقوله: تقريباً مفيش مباني في {a} عليها نقطة عنوان، فرقم منزل ناقص هنا مش معناه إن العنوان مش موجود.',
     covSayNoBlocks:'اللي البيانات دي مش بتقوله: مفيش رقم قطعة مسجّل لمنطقة {a} في البيانات، فالقطعة مش بتتفحص هنا خالص. العناوين اللي موجودة لسه حقيقية.',
     covFail:'ملف التغطية ماتحمّلش. هو ملف جانب الصفحة، فبيشتغل من لينك الويب مش من ملف مفتوح لوحده. الخريطة والدبوس لسه شغالين.',
+    aaSec:'مساعد العنوان',
+    aaSub:'الصفحة ترد على العنوان بنفسها من ملفاتها، بنفس شكل برومبت العناوين: العنوان بعد المراجعة، والمنطقة والمحافظة، والمكوّنات، والناقص، ونسبة التأكد، وجدول التوصيل. الإجابة بلغة الواجهة والعنوان بالإنجليزي. بدون ChatGPT، وبدون اتصال، وبدون أي قيمة مخترعة.',
+    aaEmpty:'الصق عنواناً في الأعلى، أو اختر المنطقة والقطعة والشارع، وستظهر الإجابة هنا.',
+    aaCopyAddr:'نسخ العنوان',
+    aaCopyAll:'نسخ الإجابة كاملة',
+    aaSrcNote:'كل سطر في الإجابة جاي من ملف الصفحة نفسها: فهرس العناوين (عناوين OpenStreetMap، رخصة ODbL)، وحدود مناطق PACI 2023 عن طريق Kuwait GeoHub، وجدول القطع (مشتق من PACI عن طريق استيراد OSM، ومش حدود رسمية)، وجدول التوصيل جدول الشركة المنقول من إضافة IW Express Panel. الإجابة مش بتستخدم بيانات المعالم ولا خدمة مباشرة ولا أي نموذج: مفيش حاجة فيها مولّدة ولا مخمّنة.',
+    chg311:'الصفحة بقت بترد على العنوان بنفسها. كارت جديد تحت فحص العنوان بيطبع الإجابة بنفس شكل برومبت العناوين: «العنوان بعد المراجعة» والعنوان الإنجليزي الموحّد لوحده في بلوك كود، والمنطقة والمحافظة بالعربي والإنجليزي، والمكوّنات السبعة، وكل جزء ناقص أو غير متحقق منه مذكور واحد واحد، ونسبة التأكد اللي الصفحة بتحسبها أصلاً، وسطر التوصيل — «التوصيل: يوميًا – كل أيام الأسبوع» للمنطقة اللي جدول الشركة مسمّاهاش، والأيام الثابتة مع أقرب 21 يوم في شبكة 3 أعمدة للـ13 منطقة اللي الجدول مسمّيها. زرار نسخ واحد جنب العنوان بينسخ العنوان، وهو اللي بيتلزق في الشحنة، والعلامة المميزة اللي العميل كتبها بقت جوّه سطر العنوان في مكانها الطبيعي، بعد شيل الكلمات اللي في الأول وبتكرر المنطقة أو الشارع بس، ومن غير ترجمة أي اسم. والإجابة بالعربي في الواجهة العربية وبالإنجليزي في الواجهة الإنجليزية، بنفس الترتيب ونفس سطور الأمانة، والعنوان الإنجليزي الموحّد في الحالتين. وفيه 3 بدائل لما البيانات مش بتغطيه، كل واحد منهم عند الطلب ومكتوب عليه هو إيه: مركز مضلع القطعة المشتق لما العنوان يوصل لقطعة ومش يوصل لمنزل، ونقطة بيحطها هو بنفسه على الخريطة (بتتحفظ مع رقم الشحنة، ومعلّمة manual في الـCSV، وبترجع لوحدها بعد إعادة تحميل الصفحة)، وبحث عن الشارع في OpenStreetMap بيشتغل بس لما يطلبه، طلب واحد كل مرة، وبمعدل أبطأ من طلب في الثانية، ومن غير رقم المنزل في الطلب، وبيقول بصراحة لو OpenStreetMap مالوش نتيجة بدل ما يقدّر موضع. كل سطر مقروء من ملف الصفحة نفسها أو من طلب عمله هو بنفسه؛ مفيش أي نموذج، ولو البيانات مش بتدعم سطر، السطر بيقول كده.',
     chg310:'مطابقة أسماء المناطق اتصلحت للأسماء اللي مجموعة PACI بتكتبها بشكل تاني، ففحص العنوان بقى بيرد على 17 منطقة كان بيتجاهلها - الأحمدي وجيران مدينة الكويت زي ضاحية عبد الله السالم وجابر الأحمد وسعد العبدالله وجامعة صباح السالم وصباح الأحمد. الاسم بيتطابق بس لما يكون نفس المكان بكتابة تانية أو اسم رسمي تاني، ولما مجموعة PACI تقسّم مكان واحد لأجزاء كل الأجزاء بتتربط وبتتسمى. أم الهيمان وجنوب عبدالله المبارك خدوا حدود من ملف المناطق OpenStreetMap بتاع الصفحة، فالصفحة بقت تعرفهم؛ المطلاع فضل متعرّف بالاسم بس، لأن مفيش حدود ليه في أي ملف الصفحة بتشيله. ولما المنطقة تكون متعرّفة بس بيانات العناوين مافيهاش سجلات ليها، الفحص بيقول كده بالظبط بدل ما يوحي إن العنوان غلط.',
     chg391:'جدول التسليم مابقاش بيتحمّل مع الصفحة. بيتجاب ويتبني أول مرة اللوحة تتفتح، للمنطقة المعروضة، وبيتبني تاني بس لما المنطقة المعروضة تتغير. في v3.9 الصفحة كانت بتطلب الملف وهي لسه بتفتح وبعدين تفضل ترجع تعيد الرسم بتاعها، فالمتصفح طلع «الصفحة مش مستجيبة»؛ ده اتصلح. فحص العنوان ومستوى الجادة والخريطة زي ما هما.',
     chg39:'الجادة بقت مستوى لوحدها. ليها خانة جنب القطعة والشارع، وليها سطر في فحص العنوان: هل الجادة دي موجودة في المنطقة، وهل هي في القطعة دي، وهل رقم المنزل موجود في سجلات الجادة نفسها. الأرقام بتتقري من أسماء الشوارع اللي بيانات العناوين شايلاها، فمفيش رقم اتخترع، ورقم المنزل اللي بيتلقط من سجلات الجادة بيتكتب دايمًا إنه جاي من هناك: دليل أضعف من مطابقة الشارع، والاتنين عمرهم ما بيتجمعوا في حكم واحد. والجادة اللي جوه اسم شارع (شارع 12 جادة 3، شارع أبو ذر الغفاري جادة 1) بتتحسب مرة واحدة كده كشارع. وأضفنا كمان جدول التسليم للمنطقة المعروضة: الأيام المحددة اللي جدول الشركة بيديها 17 منطقة، ويومي للباقي، والتواريخ الجاية، وملاحظة تصريح الدخول حيث الجدول بيقولها. ده جدول الشركة المنقول من الإضافة، مش حقيقة من PACI، وينفع يتقفل بعلم واحد أو بـ?sched=0.',
@@ -1656,6 +1730,9 @@ const I18N = {
     scV3:'الشارع موجود، ورقم المنزل غير مؤكد',
     scV4:'ضعيف: البيانات مش مؤكدة العنوان ده',
     scV5:'المنطقة غير معروفة',
+    scVBlock:'القطعة موجودة في البيانات، والشارع ورقم المنزل لم يُتحقق منهما',
+    scVStreet:'الشارع موجود في البيانات، ورقم المنزل لم يُتحقق منه',
+    scVArea:'المنطقة موجودة في البيانات، والقطعة والشارع ورقم المنزل لم تُتحقق',
     scNote:'النتيجة دي محسوبة من بيانات الخريطة المفتوحة اللي الصفحة شايلاها. مش تأكيد من PACI ولا من الشركة، وغياب الرقم مش معناه إن العنوان غلط.',
     scPinOne:'تم تثبيت المبنى الوحيد اللي البيانات بتديه للعنوان ده.',
     scPinMany:'{n} مبانٍ شايلة الرقم ده: كلها معروضة، ومفيش واحد متختار.',
@@ -1843,6 +1920,8 @@ function setPin(lat, lng, source, address, addressAr){
       renderResult();
     });
   } else marker.setLatLng([lat, lng]);
+  /* a point he placed himself is never presented as the address */
+  if (source === 'manual' && !address) address = at('manualLabel');
   result = { lat, lng, address: address || '', addressAr: addressAr || '', source };
   renderResult();
 }
@@ -3013,7 +3092,7 @@ function paintJadda(pid, aName, block, j, house){
   return { houseFound:false, exists:true };
 }
 function jRec(n){ return n + ' ' + t(n === 1 ? 'recOne' : 'recMany'); }
-function checkAddress(){ checkAddressCore(); renderScore(); applyScorePin(); }
+function checkAddress(){ checkAddressCore(); renderScore(); applyScorePin(); renderAssistant(); }
 function checkAddressCore(){
   const box = $('checkLine'), det = $('checkDetail');
   if (!box) return;
@@ -3599,6 +3678,588 @@ async function readAddressAt(ll){
   }
 }
 
+/* ================= v3.11: the address assistant =================
+   The page answers an address itself, in the shape of Sameh's own ChatGPT address prompt
+   (Kuwait Address Verification, Location Identification & Shipping Delivery Schedule
+   Assistant, approved 2026-12-10): «العنوان بعد المراجعة» with the standardized English
+   address alone in a code block, the area and governorate in both languages, the components,
+   every part that is missing or unverified named one by one, the confidence this page already
+   computes, and the delivery line from the company table. The answer follows the interface
+   language: Arabic in the Arabic interface, English in the English one, same structure, same
+   labels, same honesty lines. The standardized address is English in both.
+   Nothing here calls the network and nothing is modelled: every value is read from the files
+   the page already ships (data/address-index.json, data/block-table.json, data/coverage.json,
+   data/street-names.json, data/delivery-schedule.json) or from the address the user typed.
+   A line the data cannot support says so instead of being guessed or dropped. */
+let AA_SC = null, AA_TEXT = '', AA_ADDR = '', AA_SIG = '', AA_HOOK = false;
+const AA_GOV_AR = {
+  'Capital Governorate':'محافظة العاصمة',
+  'Hawalli Governorate':'محافظة حولي',
+  'Al-Ahmadi Governorate':'محافظة الأحمدي',
+  'Al-Jahra Governorate':'محافظة الجهراء',
+  'Al-Farwaniyah Governorate':'محافظة الفروانية',
+  'Mubarak Al-Kabeer Governorate':'محافظة مبارك الكبير'
+};
+const AA_FLOOR_EN = {
+  'الاول':'1', 'الأول':'1', 'first':'1',
+  'الثاني':'2', 'second':'2',
+  'الثالث':'3', 'third':'3',
+  'الرابع':'4', 'fourth':'4',
+  'الخامس':'5', 'fifth':'5',
+  'الارضي':'Ground', 'الأرضي':'Ground', 'أرضي':'Ground', 'ارضي':'Ground', 'ground':'Ground'
+};
+/* the answer follows the interface language; both versions say the same things. The address
+   itself is always the standardized English line. */
+const AA_T = {
+  ar: {
+    head:'العنوان بعد المراجعة',
+    noLine:'لا يوجد سطر عنوان: لا شيء في هذا المُدخل معروف في بيانات الصفحة.',
+    area:'المنطقة', gov:'المحافظة',
+    block:'القطعة', street:'الشارع', jadda:'الجادة', house:'رقم المنزل', building:'رقم المبنى',
+    floor:'الدور', apt:'الشقة', land:'علامة مميزة',
+    notSaid:'غير مذكور', notSaidF:'غير مذكورة',
+    comps:'المكوّنات', missing:'الناقص وغير المتحقق منه',
+    delivery:'التوصيل', daily:'التوصيل: يوميًا – كل أيام الأسبوع', dates:'التواريخ المتاحة',
+    acc:'نسبة دقة التحليل', permit:'تصريح دخول',
+    allOk:'لا يوجد ناقص: كل مكوّنات هذا العنوان موجودة في بيانات الصفحة.',
+    schedLoad:'التوصيل: يتم تحميل جدول التوصيل…',
+    schedFail:'التوصيل: تعذّر تحميل ملف جدول التوصيل، فلم يُعرض أي جدول.',
+    schedNoArea:'التوصيل: غير معروف — لم تُحدَّد المنطقة، فلا يمكن تطبيق جدول التوصيل.',
+    noArea:'غير معروفة — لا تُطابق أي منطقة في قائمة الصفحة',
+    noGov:'غير معروفة',
+    noPct:'لا توجد نسبة: لا شيء في هذا العنوان يمكن فحصه في بيانات الصفحة.',
+    srcLine:'المصدر: بيانات الصفحة فقط — عناوين OpenStreetMap (ODbL) وحدود PACI 2023 وجدول الشركة. النسبة ليست تأكيداً من PACI ولا من الشركة.',
+    mNotSaid:'غير مذكور في العنوان: {l}.',
+    mNoArea:'المنطقة: لا تُطابق أي منطقة في قائمة الصفحة، فلم يُتحقق من أي مستوى تحتها.',
+    mNoGeo:'المنطقة: موجودة في قائمة الصفحة، ولا يوجد لها مضلع PACI ولا سجلات عناوين، فلم يُتحقق من شيء.',
+    mNoRec:'المنطقة: معروفة، وبيانات العناوين لا تحمل سجلات لها، فلم يُتحقق من شيء.',
+    mBlockNone:'القطعة {b}: لا توجد أرقام قطع لهذه المنطقة في البيانات، فلم يتم التحقق منها.',
+    mBlockNo:'القطعة {b}: ليست من أرقام القطع المسجلة لهذه المنطقة، فلم يتم التحقق منها.',
+    mStreetRoad:'الشارع {s}: موجود في شبكة الطرق فقط، وشبكة الطرق لا تحمل أرقام منازل، فلم يُتحقق من رقم المنزل.',
+    mStreetNo:'الشارع {s}: غير موجود في سجلات العناوين لهذه المنطقة.',
+    mHouseNo:'رقم المنزل {h}: غير موجود على {s} في سجلات العناوين.',
+    mHousePct:' هذه المنطقة ترقّم {p}% من مبانيها، فغياب الرقم هنا لا يعني أن العنوان غير صحيح.',
+    mHouseMany:'رقم المنزل {h}: مسجل {n} مرات على {s}، فالمطابقة ليست مبنى واحداً.',
+    mJaddaNo:'الجادة {j}: غير موجودة في سجلات العناوين لهذه المنطقة.',
+    mJaddaBlock:'الجادة {j}: موجودة في المنطقة، لكن ليس في القطعة {b}.',
+    mJaddaHouse:'رقم المنزل {h}: غير موجود في سجلات الجادة {j}.',
+    mPlaceholder:'الشارع 1 مكتوب كعنصر بديل في هذا النظام، والبحث تم بالجادة {j}.',
+    mLand:'علامة مميزة «{x}»: محفوظة كما وردت، ولا توجد بيانات في الصفحة للتحقق منها.',
+    mLandInLine:'علامة مميزة «{x}»: مذكورة في سطر العنوان كما وردت، وغير متحقق منها.',
+    mZone:'«{x}»: لا يوجد مستوى لها في البيانات، فلم يتم التحقق منها.',
+    pos:'الموقع على الخريطة',
+    bcLabel:'مركز القطعة', bcNote:'مركز مضلع القطعة المشتق من العناوين، وليس موقع المبنى، ولا يؤكد العنوان.',
+    bcNone:'لا يوجد مضلع لهذه القطعة في البيانات، فلم يُحسب مركز.',
+    bcBtn:'ضع الدبوس على مركز القطعة',
+    bcWait:'يتم تحميل مضلعات القطع…',
+    manualLabel:'تثبيت يدوي منك', manualNote:'هذا موضع وضعته أنت على الخريطة، وليس من بيانات الصفحة.',
+    osmBtn:'ابحث عن الشارع في OpenStreetMap', osmBusy:'يتم البحث في OpenStreetMap…',
+    osmWait:'انتظر ثانية: OpenStreetMap يسمح بطلب واحد في الثانية.',
+    osmNone:'لم يجد OpenStreetMap شيئًا لهذا الشارع في هذه المنطقة، ولم يُقدَّر أي موضع بديل.',
+    osmFail:'تعذّر الوصول إلى OpenStreetMap، ولم يُقدَّر أي موضع بديل.',
+    osmHit:'نتيجة OpenStreetMap: {n}',
+    osmNote:'نقطة شارع أو منطقة من OpenStreetMap، ولا تؤكد العنوان ولا رقم المنزل.',
+    osmPin:'ضع الدبوس على نتيجة OpenStreetMap'
+  },
+  en: {
+    head:'Reviewed address',
+    noLine:'No address line: nothing in this input is recognised in the page\'s data.',
+    area:'Area', gov:'Governorate',
+    block:'Block', street:'Street', jadda:'Jadda', house:'House number', building:'Building number',
+    floor:'Floor', apt:'Apartment', land:'Landmark',
+    notSaid:'not in the address', notSaidF:'not in the address',
+    comps:'Components', missing:'Missing or unverified',
+    delivery:'Delivery', daily:'Delivery: daily – every day of the week', dates:'Available dates',
+    acc:'Analysis confidence', permit:'entry permit',
+    allOk:'Nothing missing: every component of this address is in the page\'s data.',
+    schedLoad:'Delivery: the schedule file is loading…',
+    schedFail:'Delivery: the schedule file could not be loaded, so no schedule is shown.',
+    schedNoArea:'Delivery: unknown — the area was not identified, so no schedule can be applied.',
+    noArea:'unknown — no area in the page\'s list matches it',
+    noGov:'unknown',
+    noPct:'No confidence figure: nothing in this address can be checked against the page\'s data.',
+    srcLine:'Source: this page\'s own files only — OpenStreetMap addresses (ODbL), PACI 2023 boundaries and the company table. The figure is not a PACI or company confirmation.',
+    mNotSaid:'Not in the address: {l}.',
+    mNoArea:'Area: it matches no area in the page\'s list, so nothing below it could be checked.',
+    mNoGeo:'Area: it is on the page\'s list, but it has no PACI polygon and no address records, so nothing was checked.',
+    mNoRec:'Area: it is recognised, but the address data holds no records for it, so nothing was checked.',
+    mBlockNone:'Block {b}: this area has no block numbers in the data, so the block was not checked.',
+    mBlockNo:'Block {b}: it is not one of the block numbers recorded for this area, so it was not checked.',
+    mStreetRoad:'Street {s}: it is on the road network only, and the road network carries no house numbers, so the house number was not checked.',
+    mStreetNo:'Street {s}: it is not in the address records for this area.',
+    mHouseNo:'House {h}: it is not on {s} in the address records.',
+    mHousePct:' This area numbers {p}% of its buildings, so a number missing here does not mean the address is wrong.',
+    mHouseMany:'House {h}: it is recorded {n} times on {s}, so the match is not one building.',
+    mJaddaNo:'Jadda {j}: it is not in the address records for this area.',
+    mJaddaBlock:'Jadda {j}: it is in the area, but not in Block {b}.',
+    mJaddaHouse:'House {h}: it is not in the Jadda {j} records.',
+    mPlaceholder:'Street 1 is a placeholder in this scheme, and the lookup was made by Jadda {j}.',
+    mLand:'Landmark «{x}»: kept as written, and this page holds no data to verify it.',
+    mLandInLine:'Landmark «{x}»: it is in the address line as written, and it is not verified.',
+    mZone:'«{x}»: the data has no such level, so it was not checked.',
+    pos:'Position on the map',
+    bcLabel:'Block centre', bcNote:'The centre of the block polygon derived from the addresses, not the building, and it does not confirm the address.',
+    bcNone:'The data holds no polygon for this block, so no centre was computed.',
+    bcBtn:'Put the pin on the block centre',
+    bcWait:'Loading the block polygons…',
+    manualLabel:'Your own placement', manualNote:'This is a point you placed on the map yourself, not from the data on this page.',
+    osmBtn:'Look the street up in OpenStreetMap', osmBusy:'Looking it up in OpenStreetMap…',
+    osmWait:'One moment: OpenStreetMap allows one request per second.',
+    osmNone:'OpenStreetMap found nothing for this street in this area, and no position was estimated instead.',
+    osmFail:'OpenStreetMap could not be reached, and no position was estimated instead.',
+    osmHit:'OpenStreetMap result: {n}',
+    osmNote:'A street or area point from OpenStreetMap. It does not confirm the address or the house number.',
+    osmPin:'Put the pin on the OpenStreetMap result'
+  }
+};
+function at(k, v){
+  const T = AA_T[LANG === 'ar' ? 'ar' : 'en'] || AA_T.ar;
+  let s = (T[k] != null) ? T[k] : (AA_T.ar[k] != null ? AA_T.ar[k] : k);
+  if (v) Object.keys(v).forEach(x => { s = s.replace(new RegExp('\\{' + x + '\\}', 'g'), v[x]); });
+  return s;
+}
+/* the page's own reading of the address: the fields hold block/street/jadda/house, the parser
+   holds the rest. Nothing here is recomputed from the text in a different way than the check. */
+function aaRead(){
+  const stEl = $('street'), jEl = $('jadda'), bEl = $('block');
+  const txt = ($('address') && $('address').value ? $('address').value : '').trim();
+  const p = txt ? parseAddress(txt) : (lastParsed || {});
+  return {
+    street:(stEl.dataset.want || stEl.value || '').trim(),
+    stype:stEl.dataset.type || '',
+    jadda:normNum((jEl && (jEl.dataset.want || jEl.value)) || ''),
+    block:normNum(bEl.dataset.want || bEl.value || ''),
+    house:normNum($('house').value),
+    floor:String(p.floor || ''), apt:String(p.apt || ''),
+    landmark:String(p.landmark || ''), building:String(p.building || ''),
+    zone:String(p.zone || ''),
+    areaText:($('area').value || '').trim()
+  };
+}
+function aaFloorEn(v){
+  const k = String(v || '').trim();
+  if (!k) return '';
+  if (/^\d+$/.test(k)) return k;
+  const n = normText(k);
+  for (const key in AA_FLOOR_EN){ if (normText(key) === n) return AA_FLOOR_EN[key]; }
+  return k;
+}
+/* street labels: the type travels with the number, exactly as the check does it, so شارع 4 and
+   جادة 4 are never written the same way. */
+function aaStreetAr(v, ty){
+  const val = String(v || '').trim();
+  if (!val) return '';
+  const ar = STYPE[ty] ? STYPE[ty][1] : 'شارع';
+  if (!ty) return /^[0-9]/.test(val) ? 'شارع ' + val : val;
+  if (normText(val).indexOf(normText(ty)) === 0) return val;
+  return ar + ' ' + val;
+}
+function aaStreetEn(v, ty){
+  const val = String(v || '').trim();
+  if (!val) return '';
+  if (/^[0-9]/.test(val)) return (STYPE[ty] ? STYPE[ty][0] : 'Street') + ' ' + val;
+  return val;
+}
+function aaStreetLabel(a){ return LANG === 'ar' ? aaStreetAr(a.street, a.stype) : aaStreetEn(a.street, a.stype); }
+/* a number the customer gave as a building stays a building: it is never relabelled a house */
+function aaHouseLabel(a){
+  const lp = lastParsed || {};
+  if (a.house && lp.building && !lp.house && houseKey(lp.building) === houseKey(a.house)) return 'Building';
+  return 'House';
+}
+/* the landmark, as the customer wrote it, with the leading words that only repeat the area,
+   the governorate or the street trimmed off. No word is translated and none is invented: what
+   is left is the landmark itself, in the language it was given in. */
+function aaLandmarkText(a, sc){
+  let lm = String(a.landmark || '').trim().replace(/\s+/g, ' ');
+  if (!lm) return '';
+  const skip = [];
+  const area = (sc && sc.area) ? sc.area : null;
+  if (area){ if (area.ar) skip.push.apply(skip, area.ar.split(/\s+/)); if (area.en) skip.push.apply(skip, area.en.split(/\s+/)); }
+  if (area && area.gov) skip.push.apply(skip, String(area.gov).split(/\s+/));
+  if (a.street) skip.push.apply(skip, String(a.street).split(/\s+/));
+  skip.push('الجهراء','حولي','العاصمة','الفروانية','الأحمدي','مبارك','الكبير','محافظة','ش','شارع','قطعة','ق','منطقة');
+  const set = {};
+  skip.map(normText).filter(Boolean).forEach(w => { set[w] = 1; });
+  const toks = lm.split(' ');
+  let i = 0;
+  while (i < toks.length && set[normText(toks[i])]) i++;
+  return toks.slice(i).join(' ').replace(/^[\s\-.,،:]+/, '').trim();
+}
+/* the standardized English address: the components the address holds, in the order the prompt's
+   own examples use (apartment, floor, house, jadda, street, block, landmark, area, governorate,
+   Kuwait). A landmark reads where a landmark reads in a Kuwait address, before the area, and it
+   is never introduced by a word the customer did not write. Nothing is added to fill a gap. */
+function aaAddrEn(sc, a){
+  const area = (sc && sc.area) ? sc.area : null;
+  const gov = (area && area.gov) ? area.gov : '';
+  const lm = aaLandmarkText(a, sc);
+  const bits = [];
+  if (a.apt) bits.push('Apartment ' + a.apt);
+  if (a.floor){ const f = aaFloorEn(a.floor); bits.push(f === 'Ground' ? 'Ground Floor' : 'Floor ' + f); }
+  if (a.house) bits.push(aaHouseLabel(a) + ' ' + a.house);
+  if (a.jadda) bits.push('Jadda ' + a.jadda);
+  const st = aaStreetEn(a.street, a.stype);
+  if (st) bits.push(st);
+  if (a.block) bits.push('Block ' + a.block);
+  if (lm) bits.push(lm);
+  if (area && area.en) bits.push(area.en);
+  if (gov) bits.push(gov);
+  if (!bits.length) return '';
+  bits.push('Kuwait');
+  return bits.join(', ') + '.';
+}
+function aaPartName(sc, pid){
+  if (sc && sc.rec && sc.rec.group && sc.rec.parts){
+    const p = sc.rec.parts.find(x => String(x.id) === String(pid));
+    if (p) return LANG === 'ar' ? (p.ar || p.en) : p.en;
+  }
+  return (sc && sc.area) ? (LANG === 'ar' ? (sc.area.ar || sc.area.en) : sc.area.en) : '';
+}
+/* every part that is missing from the address, or that the data cannot confirm. Built from the
+   same records the address check reads, so the answer and the ring can never disagree. */
+function aaMissing(sc, a){
+  const out = [];
+  const ln = n => (sc && sc.lines ? (sc.lines.find(l => l.name === n) || null) : null);
+  const notSaid = [];
+  if (!a.block) notSaid.push(at('block'));
+  if (!a.street) notSaid.push(at('street'));
+  if (!a.jadda) notSaid.push(at('jadda'));
+  if (!a.house) notSaid.push(at('house'));
+  if (!a.floor) notSaid.push(at('floor'));
+  if (!a.apt) notSaid.push(at('apt'));
+  if (!a.landmark) notSaid.push(at('land'));
+  if (notSaid.length) out.push(at('mNotSaid', { l:notSaid.join(LANG === 'ar' ? '، ' : ', ') }));
+  if (!sc || !sc.area) out.push(at('mNoArea'));
+  else if (!sc.pid) out.push(at('mNoGeo'));
+  else if (!sc.rec) out.push(at('mNoRec'));
+  const bl = ln('bBlock');
+  if (a.block && bl && !bl.ok) out.push(bl.na ? at('mBlockNone', { b:a.block }) : at('mBlockNo', { b:a.block }));
+  const stl = ln('bStreet');
+  if (a.street && stl && !stl.ok){
+    const road = (sc && sc.pid != null) ? findRoadName(roadNamesFor(sc.pid), a.street, a.stype, a.jadda || '') : null;
+    out.push(road ? at('mStreetRoad', { s:aaStreetLabel(a) }) : at('mStreetNo', { s:aaStreetLabel(a) }));
+  }
+  const hl = ln('bHouse');
+  if (a.house && hl){
+    if (!hl.ok){
+      const pct = (sc && sc.rec && sc.rec.pct != null) ? sc.rec.pct : null;
+      out.push(at('mHouseNo', { h:a.house, s:aaStreetLabel(a) })
+        + (pct != null ? at('mHousePct', { p:pct }) : ''));
+    } else if (sc.hitN > 1){
+      out.push(at('mHouseMany', { h:a.house, n:sc.hitN, s:aaStreetLabel(a) }));
+    }
+  }
+  if (a.jadda && sc && sc.rec){
+    const jr = jaddaRecords(sc.rec, a.block, a.jadda);
+    const hk = a.house ? houseKey(a.house) : '';
+    const where = a.block ? jr.inBlock : jr.houses;
+    const jHit = !!(hk && (where[hk] || 0) > 0);
+    if (!jr.names.length) out.push(at('mJaddaNo', { j:a.jadda }));
+    else if (a.block && !jr.blockCount) out.push(at('mJaddaBlock', { j:a.jadda, b:a.block }));
+    else if (hk && !jHit) out.push(at('mJaddaHouse', { h:a.house, j:a.jadda }));
+  }
+  if (a.street === '1' && a.jadda) out.push(at('mPlaceholder', { j:a.jadda }));
+  if (a.landmark){
+    const lm = aaLandmarkText(a, sc) || a.landmark;
+    out.push(aaLandmarkText(a, sc) ? at('mLandInLine', { x:lm }) : at('mLand', { x:a.landmark }));
+  }
+  if (a.zone) out.push(at('mZone', { x:a.zone }));
+  return out;
+}
+/* the next 21 calendar days, Kuwait time, and only the days the table gives this area: the
+   prompt's own window, never a reused date and never an unavailable one. */
+function aaDates(days){
+  const out = [];
+  const start = kuwaitToday().getTime();
+  for (let i = 0; i < 21; i++){
+    const d = new Date(start + i * 86400000);
+    const k = DS_DAYS[d.getUTCDay()];
+    if (days.indexOf(k) < 0) continue;
+    out.push({ k:k, day:d.getUTCDate(), mon:d.getUTCMonth(), today:i === 0 });
+  }
+  return out;
+}
+/* the company table, read for the area (or for every PACI part of a grouped area). An area the
+   table does not name has no fixed days: the table's own default for those is daily. */
+function aaSchedPlan(sc){
+  const pids = [];
+  if (sc && sc.rec && sc.rec.group && sc.rec.parts) sc.rec.parts.forEach(p => pids.push(String(p.id)));
+  else if (sc && sc.pid != null) pids.push(String(sc.pid));
+  const out = { state:'ok', rows:[] };
+  if (!pids.length){ out.state = 'noarea'; return out; }
+  if (!DSCHED){ out.state = (DSCHED_ST === 'failed') ? 'failed' : 'loading'; return out; }
+  const by = {};
+  pids.forEach(pid => {
+    const e = (DSCHED.areas || {})[pid] || null;
+    if (!e) return;
+    const k = (e.days || []).join('|') + (e.permit ? '|p' : '');
+    if (!by[k]) by[k] = { days:(e.days || []).slice(), permit:!!e.permit, names:[] };
+    by[k].names.push(aaPartName(sc, pid));
+  });
+  out.rows = Object.keys(by).map(k => by[k]);
+  return out;
+}
+/* the schedule file is 2.7 KB and is fetched once, the first time an answer needs it. The
+   promise is shared, and this hook can only run once per render, so a render can never start
+   another fetch or re-enter itself (that re-entry is what froze the page in v3.9). */
+function aaHookSched(){
+  if (AA_HOOK || DSCHED || DSCHED_ST === 'failed' || DSCHED_ST === 'loading') return;
+  AA_HOOK = true;
+  ensureSched().then(() => { AA_HOOK = false; renderAssistant(); });
+}
+/* ---- the two fallbacks, both on demand and both labelled for what they are ---- */
+let AA_BP = null, AA_BP_ST = '', AA_BPI = null, AA_BPI_ST = '', AA_BC = {}, AA_OSM = null, AA_OSM_AT = 0;
+function aaBlockPolys(){
+  if (AA_BP) return Promise.resolve(AA_BP);
+  if (AA_BP_ST === 'failed') return Promise.resolve(null);
+  if (AA_BP_ST === 'loading') return AA_BP_P;
+  AA_BP_ST = 'loading';
+  const box = { get state(){ return AA_BP_ST; }, set state(v){ AA_BP_ST = v; } };
+  const ixBox = { get state(){ return AA_BPI_ST; }, set state(v){ AA_BPI_ST = v; } };
+  AA_BP_P = Promise.all([fetchJson(BPOLY_URL, box), AA_BPI ? Promise.resolve(AA_BPI) : fetchJson(BPIX_URL, ixBox)])
+    .then(r => { AA_BP = r[0]; AA_BPI = r[1]; return AA_BP; })
+    .catch(() => { AA_BP_ST = 'failed'; return null; });
+  return AA_BP_P;
+}
+let AA_BP_P = null;
+function aaBBoxCentre(geom){
+  let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+  const walk = c => {
+    if (typeof c[0] === 'number'){
+      if (c[1] < minLat) minLat = c[1];
+      if (c[1] > maxLat) maxLat = c[1];
+      if (c[0] < minLon) minLon = c[0];
+      if (c[0] > maxLon) maxLon = c[0];
+      return;
+    }
+    c.forEach(walk);
+  };
+  if (!geom) return null;
+  walk(geom.coordinates);
+  if (minLat > maxLat || minLon > maxLon) return null;
+  return { lat:(minLat + maxLat) / 2, lng:(minLon + maxLon) / 2 };
+}
+/* the centre of the derived block polygon for this area and block, or null when the data holds
+   no polygon for it. Nothing is interpolated: a missing polygon means no centre is shown. */
+function aaBlockCentre(sc, block, cb){
+  const pid = (sc && sc.pid != null) ? String(sc.pid) : '';
+  const key = pid + '|' + (block || '');
+  /* the answer is cached under the key before anything is rendered, so a missing block or a
+     missing polygon can never re-enter the render it came from */
+  if (AA_BC[key] !== undefined) return cb(AA_BC[key]);
+  if (!pid || !block){ AA_BC[key] = null; return cb(null); }
+  aaBlockPolys().then(poly => {
+    if (!poly || !AA_BPI || !AA_BPI.areas) { AA_BC[key] = null; return cb(null); }
+    const per = AA_BPI.areas[pid] || {};
+    const list = per[String(block)] || [];
+    let centre = null;
+    for (let i = 0; i < list.length && !centre; i++){
+      const f = (poly.features || [])[list[i].i];
+      if (f) centre = aaBBoxCentre(f.geometry);
+    }
+    AA_BC[key] = centre;
+    cb(centre);
+  });
+}
+function aaPinBlockCentre(){
+  const sc = AA_SC || existenceScore();
+  const a = aaRead();
+  aaBlockCentre(sc, a.block, c => {
+    if (!c) return;
+    setPin(c.lat, c.lng, 'block-centre', at('bcLabel'), '');
+    if (map) map.setView([c.lat, c.lng], 16, { animate:false });
+  });
+}
+/* OpenStreetMap street lookup: on demand only, one request per click, never faster than one a
+   second, and the query never carries the customer's house number. */
+function aaOsmQuery(sc, a){
+  const bits = [];
+  if (sc && sc.area) bits.push(sc.area.en);
+  if (a.block) bits.push('Block ' + a.block);
+  if (a.street) bits.push(aaStreetEn(a.street, a.stype));
+  bits.push('Kuwait');
+  return bits.join(', ');
+}
+function aaStreetLookup(){
+  const sc = AA_SC || existenceScore();
+  const a = aaRead();
+  const now = Date.now();
+  if (now - AA_OSM_AT < 1100){ AA_OSM = { state:'wait' }; renderAssistant(); return; }
+  AA_OSM_AT = now;
+  AA_OSM = { state:'busy' };
+  renderAssistant();
+  const q = aaOsmQuery(sc, a);
+  const u = NOMINATIM + '/search?format=jsonv2&limit=1&countrycodes=kw&accept-language=' + (LANG === 'ar' ? 'ar' : 'en') + '&q=' + encodeURIComponent(q);
+  fetch(u, { headers:{ Accept:'application/json' } })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => {
+      if (!j || !j.length){ AA_OSM = { state:'none' }; }
+      else {
+        const hit = j[0];
+        AA_OSM = { state:'ok', name:hit.display_name || '', lat:+hit.lat, lng:+hit.lon };
+      }
+      renderAssistant();
+    })
+    .catch(() => { AA_OSM = { state:'fail' }; renderAssistant(); });
+}
+function aaPinOsm(){
+  if (!AA_OSM || AA_OSM.state !== 'ok') return;
+  setPin(AA_OSM.lat, AA_OSM.lng, 'osm-street', AA_OSM.name || '', '');
+  if (map) map.setView([AA_OSM.lat, AA_OSM.lng], 16, { animate:false });
+}
+function aaBuild(sc, a, empty){
+  const H = [], TX = [];
+  const put = (h, t) => { if (h != null) H.push(h); if (t != null) TX.push(t); };
+  const gap = () => { H.push(''); TX.push(''); };
+  if (empty){
+    return { html:'<div class="aa-empty">' + esc(t('aaEmpty')) + '</div>', text:'', addr:'' };
+  }
+  const area = (sc && sc.area) ? sc.area : null;
+  const addr = aaAddrEn(sc, a);
+  const addrShown = addr || at('noLine');
+  /* each comma-separated part is its own isolated box in an LTR line, so a part written in
+     Arabic can never be reordered across the parts around it: the line always reads house,
+     street, block, landmark, area, governorate, in that order, whatever the script. */
+  const addrHtml = addr
+    ? addr.replace(/\.$/, '').split(', ').map((seg, i, arr) =>
+        '<span>' + esc(seg) + (i === arr.length - 1 ? '.' : '') + '</span>').join('')
+    : esc(addrShown);
+  put('<div class="aa-box"><div class="aa-h"><b>' + esc(at('head')) + '</b>'
+    + (addr ? '<button type="button" data-aa="addr">' + esc(t('aaCopyAddr')) + '</button>' : '')
+    + '</div><pre class="aa-code" dir="ltr">' + addrHtml + '</pre></div>',
+    at('head') + '\n' + addrShown);
+  gap();
+  const arFirst = (area && area.ar) ? area.ar + ' / ' + area.en : (area ? area.en : '');
+  const areaLine = area ? (LANG === 'ar' ? arFirst : ((area.ar ? area.en + ' / ' + area.ar : area.en))) : at('noArea');
+  const govEn = (area && area.gov) ? area.gov : '';
+  const govAr = govEn ? (AA_GOV_AR[govEn] || '') : '';
+  const govLine = govEn ? (LANG === 'ar' ? ((govAr ? govAr + ' / ' : '') + govEn) : ((govAr ? govEn + ' / ' + govAr : govEn))) : at('noGov');
+  put('<div class="aa-kv"><span>' + esc(at('area')) + '</span><code>' + esc(areaLine) + '</code></div>'
+    + '<div class="aa-kv"><span>' + esc(at('gov')) + '</span><code>' + esc(govLine) + '</code></div>',
+    at('area') + ': ' + areaLine + '\n' + at('gov') + ': ' + govLine);
+  gap();
+  const houseLabel = (aaHouseLabel(a) === 'Building') ? at('building') : at('house');
+  const comps = [
+    [at('block'), a.block || at('notSaidF')],
+    [at('street'), a.street ? aaStreetLabel(a) : at('notSaid')],
+    [at('jadda'), a.jadda ? (LANG === 'ar' ? 'جادة ' : 'Jadda ') + a.jadda : at('notSaidF')],
+    [houseLabel, a.house || at('notSaid')],
+    [at('floor'), a.floor || at('notSaid')],
+    [at('apt'), a.apt || at('notSaidF')],
+    [at('land'), a.landmark ? (aaLandmarkText(a, sc) || a.landmark) : at('notSaidF')]
+  ];
+  put('<div class="aa-sub">' + esc(at('comps')) + '</div>'
+    + comps.map(c => '<div class="aa-kv"><span>' + esc(c[0]) + '</span><code>' + esc(c[1]) + '</code></div>').join(''),
+    at('comps') + '\n' + comps.map(c => c[0] + ': ' + c[1]).join('\n'));
+  gap();
+  const miss = aaMissing(sc, a);
+  put('<div class="aa-sub">' + esc(at('missing')) + '</div>' + (miss.length
+      ? '<ul class="aa-miss">' + miss.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+      : '<div class="aa-ok">' + esc(at('allOk')) + '</div>'),
+    at('missing') + '\n' + (miss.length ? miss.map(x => '- ' + x).join('\n') : at('allOk')));
+  gap();
+  /* ---- position on the map: two fallbacks, both labelled, both on demand ---- */
+  const posH = [];
+  const posT = [];
+  if (a.block && (!a.house || !(sc && sc.hit))){
+    const c = AA_BC[((sc && sc.pid != null) ? String(sc.pid) : '') + '|' + a.block];
+    if (c === undefined){
+      posH.push('<div class="aa-kv"><span>' + esc(at('bcLabel')) + '</span><code>' + esc(at('bcWait')) + '</code></div>');
+      aaBlockCentre(sc, a.block, () => renderAssistant());
+    } else if (c){
+      posH.push('<div class="aa-kv"><span>' + esc(at('bcLabel')) + '</span><code>' + c.lat.toFixed(5) + ', ' + c.lng.toFixed(5) + '</code></div>'
+        + '<div class="aa-why">' + esc(at('bcNote')) + '</div>'
+        + '<div class="aa-act"><button type="button" data-aa="bc">' + esc(at('bcBtn')) + '</button></div>');
+      posT.push(at('bcLabel') + ': ' + c.lat.toFixed(5) + ', ' + c.lng.toFixed(5) + ' — ' + at('bcNote'));
+    } else {
+      posH.push('<div class="aa-why">' + esc(at('bcNone')) + '</div>');
+      posT.push(at('bcNone'));
+    }
+  }
+  const canOsm = !!(a.street || a.block);
+  if (canOsm){
+    if (!AA_OSM || AA_OSM.state === 'idle'){
+      posH.push('<div class="aa-act"><button type="button" data-aa="osm">' + esc(at('osmBtn')) + '</button></div>');
+    } else if (AA_OSM.state === 'busy'){
+      posH.push('<div class="aa-out">' + esc(at('osmBusy')) + '</div>');
+    } else if (AA_OSM.state === 'wait'){
+      posH.push('<div class="aa-out">' + esc(at('osmWait')) + '</div>'
+        + '<div class="aa-act"><button type="button" data-aa="osm">' + esc(at('osmBtn')) + '</button></div>');
+    } else if (AA_OSM.state === 'none'){
+      posH.push('<div class="aa-out">' + esc(at('osmNone')) + '</div>');
+      posT.push(at('osmNone'));
+    } else if (AA_OSM.state === 'fail'){
+      posH.push('<div class="aa-out err">' + esc(at('osmFail')) + '</div>');
+      posT.push(at('osmFail'));
+    } else {
+      posH.push('<div class="aa-kv"><span>' + esc(at('osmHit', { n:'' })).replace(':', '') + '</span><code>' + AA_OSM.lat.toFixed(5) + ', ' + AA_OSM.lng.toFixed(5) + '</code></div>'
+        + '<div class="aa-why">' + esc(at('osmHit', { n:AA_OSM.name })) + ' — ' + esc(at('osmNote')) + '</div>'
+        + '<div class="aa-act"><button type="button" data-aa="osmpin">' + esc(at('osmPin')) + '</button></div>');
+      posT.push(at('osmHit', { n:AA_OSM.name }) + ' — ' + at('osmNote'));
+    }
+  }
+  if (posH.length){
+    put('<div class="aa-sub">' + esc(at('pos')) + '</div>' + posH.join(''), at('pos') + '\n' + posT.join('\n'));
+    gap();
+  }
+  /* ---- delivery: the company table, never a guess ---- */
+  const plan = aaSchedPlan(sc);
+  const DAY = LANG === 'ar' ? DS_DAY_AR : DS_DAY_EN;
+  const MON = LANG === 'ar' ? DS_MON_AR : DS_MON_EN;
+  let rowsH = '', datesH = '', rowsT = '';
+  if (plan.state === 'noarea'){ rowsH = '<div class="aa-daily">' + esc(at('schedNoArea')) + '</div>'; rowsT = at('schedNoArea'); }
+  else if (plan.state === 'loading'){ rowsH = '<div class="aa-why">' + esc(at('schedLoad')) + '</div>'; rowsT = at('schedLoad'); aaHookSched(); }
+  else if (plan.state === 'failed'){ rowsH = '<div class="aa-why">' + esc(at('schedFail')) + '</div>'; rowsT = at('schedFail'); }
+  else if (!plan.rows.length){ rowsH = '<div class="aa-daily">' + esc(at('daily')) + '</div>'; rowsT = at('daily'); }
+  else {
+    const many = plan.rows.length > 1;
+    plan.rows.forEach(row => {
+      const days = row.days.map(k => DAY[k]).join(' – ');
+      const nm = (many && row.names.length) ? row.names.join(LANG === 'ar' ? '، ' : ', ') + ': ' : '';
+      rowsH += '<div class="aa-days">' + esc(nm + days) + (row.permit ? '<small>' + esc(at('permit')) + '</small>' : '') + '</div>';
+      rowsT += (rowsT ? '\n' : '') + nm + days + (row.permit ? ' — ' + at('permit') : '');
+      const dates = aaDates(row.days);
+      if (dates.length){
+        datesH += '<div class="aa-dates">' + dates.map(o => '<div class="aa-date"><b>'
+          + esc(o.day + ' ' + MON[o.mon]) + '</b><span>' + esc(DAY[o.k]) + '</span></div>').join('') + '</div>';
+        rowsT += '\n' + at('dates') + ': ' + dates.map(o => DAY[o.k] + ' ' + o.day + ' ' + MON[o.mon]).join(' · ');
+      }
+    });
+  }
+  put('<hr class="aa-div">', '');
+  put('<div class="aa-sub">' + esc(at('delivery')) + '</div>' + rowsH
+    + (datesH ? '<div class="aa-sub">' + esc(at('dates')) + '</div>' + datesH : ''),
+    at('delivery') + '\n' + rowsT);
+  gap();
+  /* ---- the confidence this page already computes, with its own honesty ---- */
+  const hasPct = !!(sc && sc.max > 0);
+  const verdict = sc ? tIn(LANG, sc.verdict || 'scV5') : '';
+  const capUsed = (sc.capAt != null) ? sc.capAt : ((sc.street && !sc.key) ? SC.capNoStreet : SC.cap);
+  const why = hasPct ? tIn(LANG, 'scWhy', { e:sc.earned, m:sc.max }) + (sc.capped ? ' · ' + tIn(LANG, 'scWhyCap', { c:capUsed }) : '') : '';
+  put('<hr class="aa-div">', '');
+  put('<div class="aa-sub">' + esc(at('acc')) + '</div>'
+    + (hasPct
+      ? '<div class="aa-pct"><b>' + sc.total + '%</b><span>' + esc(verdict) + '</span></div><div class="aa-why">' + esc(why) + '</div>'
+      : '<div class="aa-daily">' + esc(at('noPct')) + '</div>'),
+    at('acc') + '\n' + (hasPct ? sc.total + '% — ' + verdict + '\n' + why : at('noPct')));
+  put('<div class="aa-why">' + esc(at('srcLine')) + '</div>', at('srcLine'));
+  put('<div class="aa-note"' + (LANG === 'ar' ? '' : ' dir="ltr" style="text-align:left"') + '>' + esc(t('aaSrcNote')) + '</div>', '');
+  return { html:H.join(''), text:TX.join('\n').replace(/\n{3,}/g, '\n\n').trim(), addr:addr };
+}
+function renderAssistant(){
+  const box = $('aaAns');
+  if (!box) return;
+  const sc = AA_SC || existenceScore();
+  const a = aaRead();
+  const empty = !(sc && sc.area) && !a.block && !a.street && !a.house && !a.jadda
+    && !a.floor && !a.apt && !a.landmark && !a.areaText;
+  const out = aaBuild(sc, a, empty);
+  if (out.html === AA_SIG) return;
+  AA_SIG = out.html; AA_TEXT = out.text; AA_ADDR = out.addr;
+  box.innerHTML = out.html;
+  box.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+}
 /* ---------------- score ---------------- */
 const W = { area:25, block:25, street:20, house:30 };
 /* ================= v3.2: existence score =================
@@ -3607,7 +4268,7 @@ const W = { area:25, block:25, street:20, house:30 };
    denominator: no point is ever awarded for something this page cannot check. A house number
    that is missing is weighted by the share of the area's buildings that carry a house number,
    so the same miss costs 50 points in an area at 98% and about 5 in an area at 3%. */
-const SC = { area:20, street:30, house:50, block:15, cap:65, capNoStreet:25 };
+const SC = { area:20, street:30, house:50, block:15, cap:65, capNoStreet:25, capUnconfirmed:94 };
 
 function existenceScore(){
   const idx = addrIndex();
@@ -3627,7 +4288,7 @@ function existenceScore(){
   const rest = ($('street').dataset.land || '');
   const house = normNum($('house').value);
   const lines = [];
-  let earned = 0, max = 0;
+  let earned = 0, max = 0, blockOk = false;
   const add = (name, ok, pts, mx, reason, na) => lines.push({ name:name, ok:ok, pts:pts, max:mx, reason:reason, na:!!na });
 
   /* 1. the area */
@@ -3704,6 +4365,7 @@ function existenceScore(){
       lines[lines.length - 1].label = t('bBlock') + ' ' + normNum(block);
     }
     else if (bl.blocks.indexOf(bnum) >= 0){
+      blockOk = true;
       add('bBlock', true, SC.block, SC.block, t('scBlockOk', { b:normNum(block), n:bl.bc }));
       lines[lines.length - 1].label = t('bBlock') + ' ' + normNum(block);
       earned += SC.block; max += SC.block;
@@ -3734,33 +4396,49 @@ function existenceScore(){
   if (rest) add('bLand', false, 0, 0, t('scNALand', { z:rest }), true);
 
   let total = max ? Math.round(100 * earned / max) : 0;
-  let capped = false;
+  let capped = false, capAt = null;
   /* a score without the house number cannot claim to be sure: it is held at 65 */
   if (street && !key && total > SC.capNoStreet){
     total = SC.capNoStreet;
-    capped = true;
+    capped = true; capAt = SC.capNoStreet;
   }
   if (house && key && !hit && total > SC.cap){
     total = SC.cap;
-    capped = true;
+    capped = true; capAt = SC.cap;
     const hl = lines.find(l => l.name === 'bHouse');
     if (hl) hl.reason = hl.reason + ' ' + t('scCap');
+  }
+  /* v3.11: an address whose house number is not confirmed is not a confirmed address, so it is
+     never shown at 95 or above, whatever the block and street data say. 100 stays for the
+     addresses where the house number itself is found. */
+  const houseConfirmed = !!(house && key && hit);
+  if (!houseConfirmed && total > SC.capUnconfirmed){
+    total = SC.capUnconfirmed;
+    capped = true; capAt = SC.capUnconfirmed;
   }
   let verdict = 'scV5';
   /* v3.4.1: "one building" only when the house number resolves to exactly one address point */
   const multi = !!(house && key && hit && hitN > 1);
-  if (max && total >= 95 && !multi) verdict = 'scV1';
-  else if (max && total >= 95) verdict = 'scV2';
-  else if (max && total >= 80) verdict = 'scV2';
-  else if (max && total >= 50) verdict = 'scV3';
-  else if (max && total > 0) verdict = 'scV4';
-  return { total:total, earned:earned, max:max, capped:capped, lines:lines, verdict:verdict, area:area, pid:pid, rec:rec,
+  if (max && !houseConfirmed){
+    /* the line says what was checked and what was not, instead of implying the address is sure */
+    if (!street && !house) verdict = (block && blockOk) ? 'scVBlock' : 'scVArea';
+    else if (street && key && !house) verdict = 'scVStreet';
+  }
+  if (max && verdict === 'scV5'){
+    if (total >= 95 && !multi) verdict = 'scV1';
+    else if (total >= 95) verdict = 'scV2';
+    else if (total >= 80) verdict = 'scV2';
+    else if (total >= 50) verdict = 'scV3';
+    else if (total > 0) verdict = 'scV4';
+  }
+  return { total:total, earned:earned, max:max, capped:capped, capAt:capAt, lines:lines, verdict:verdict, area:area, pid:pid, rec:rec,
            key:key, rows:rows, house:house, hit:hit, hitN:hitN, street:street, streetKeyUsed:streetKeyUsed,
            ave:ave, zone:zone, block:block, stype:stype };
 }
 
 function renderScore(){
   const sc = existenceScore();
+  AA_SC = sc;
   const pct = sc.total;
   const ring = $('ring');
   $('pctVal').textContent = pct;
@@ -3768,7 +4446,7 @@ function renderScore(){
   ring.style.setProperty('--ring-c', pct >= 95 ? 'var(--green)' : pct >= 50 ? 'var(--amber)' : pct > 0 ? 'var(--amber)' : 'var(--line)');
   $('scoreLabel').textContent = sc.max ? t(sc.verdict) : t('scoreNone');
   $('scoreWhy').textContent = sc.max
-    ? t('scWhy', { e:sc.earned, m:sc.max }) + (sc.capped ? ' · ' + t('scWhyCap', { c:SC.cap }) : '')
+    ? t('scWhy', { e:sc.earned, m:sc.max }) + (sc.capped ? ' · ' + t('scWhyCap', { c:(sc.capAt != null ? sc.capAt : SC.cap) }) : '')
     : t('scoreNoneWhy');
   const row = l => '<div class="brow' + (l.na ? ' na' : '') + '"><span class="nm">' + (l.label || t(l.name)) + '</span>'
     + '<span class="chip ' + (l.na ? 'na' : l.ok ? 'ok' : 'no') + '">' + (l.info ? '·' : l.na ? '?' : l.ok ? '✓' : '✗') + '</span>'
@@ -4057,10 +4735,14 @@ function applyParsed(p, announce){
     $('area').value = '';
     showAreaPick(p.ambiguous);
   }
+  /* v3.11: a part this address does not carry is cleared, not left over from the address
+     before it. The pickers kept their previous value, so the check and the answer could both
+     read a block, a street, a جادة or a house number the new address never mentioned. */
   if (p.block) $('block').dataset.want = p.block;
+  else { delete $('block').dataset.want; if ($('block').value) $('block').value = ''; }
   const stEl = $('street');
   if (p.street){ stEl.dataset.want = p.street; delete stEl.dataset.type; }
-  else { delete stEl.dataset.want; delete stEl.dataset.type; }
+  else { delete stEl.dataset.want; delete stEl.dataset.type; if (stEl.value) stEl.value = ''; }
   /* v3.9: the جادة has a field of its own, so it is never written into the street box. When the
      address gives both, the street box keeps its street and the جادة rides along as the crossing
      the combined record name is built from (شارع 12 جادة 3). */
@@ -4068,11 +4750,12 @@ function applyParsed(p, announce){
   const jEl = $('jadda');
   if (jEl){
     if (p.avenue){ jEl.dataset.want = p.avenue; jEl.disabled = false; ensureSelect(jEl, p.avenue, t('jaddaN', { n:p.avenue })); }
-    else { delete jEl.dataset.want; }
+    else { delete jEl.dataset.want; if (jEl.value) jEl.value = ''; }
   }
   if (p.zone) stEl.dataset.zone = p.zone; else delete stEl.dataset.zone;
   if (p.house) $('house').value = p.house;
   else if (p.building) $('house').value = p.building;
+  else $('house').value = '';
   lastParsed = p;
   if (announce){ paintParse(p); if (!p.area) $('area').value = ''; }
   checkAddress();
@@ -4367,13 +5050,13 @@ function renderSaved(){
 function saveCurrent(){
   if (!result) return;
   const a = savedAll();
-  a.unshift({ shipment:$('shipment').value.trim(), address:result.address || '', lat:result.lat, lng:result.lng, line:panelLine(), at:new Date().toISOString() });
+  a.unshift({ shipment:$('shipment').value.trim(), address:result.address || '', lat:result.lat, lng:result.lng, source:result.source || 'map', line:panelLine(), at:new Date().toISOString() });
   savedWrite(a.slice(0, 200)); renderSaved(); setStatus('saveStatus', t('stSaved'), 'ok');
 }
 function exportCsv(){
   const rows = savedAll();
   if (!rows.length){ setStatus('saveStatus', t('stNothing'), 'err'); return; }
-  const csv = ['shipment,address,lat,lng,google_maps,saved_at'].concat(rows.map(r => [r.shipment, r.address, r.lat, r.lng, mapsUrl(r.lat, r.lng), r.at].map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','))).join('\n');
+  const csv = ['shipment,address,source,lat,lng,google_maps,saved_at'].concat(rows.map(r => [r.shipment, r.address, r.source || 'map', r.lat, r.lng, mapsUrl(r.lat, r.lng), r.at].map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','))).join('\n');
   const blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'iw-express-map-finder.csv'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -4397,6 +5080,14 @@ function readUrl(){
     b.textContent = shipment ? t('stFromPanel', { s:shipment }) : t('stFromPanelNoShip');
     if ($('area').value) loadArea();
   }
+}
+/* his own placement, kept for the same shipment in this browser and put back on reload */
+function aaRestoreManual(){
+  if (result) return;
+  const ship = ($('shipment').value || '').trim();
+  if (!ship) return;
+  const row = savedAll().find(r => String(r.shipment || '').trim() === ship && r.source && r.source !== 'exact' && r.source !== 'score' && r.source !== 'score-multi');
+  if (row) setPin(row.lat, row.lng, row.source, row.address || '', '');
 }
 function pageLink(){
   const p = new URLSearchParams();
@@ -4442,6 +5133,17 @@ function wire(){
   $('showBtn').onclick = showMatch;
   $('pinBtn').onclick = () => togglePinMode();
   $('revBtn').onclick = reverseGeocode;
+  const aaBox = $('aaAns');
+  if (aaBox) aaBox.addEventListener('click', e => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-aa]') : null;
+    if (!b) return;
+    e.preventDefault();
+    const act = b.dataset.aa;
+    if (act === 'addr') copyAndFlash(AA_ADDR, b);
+    else if (act === 'bc') aaPinBlockCentre();
+    else if (act === 'osm') aaStreetLookup();
+    else if (act === 'osmpin') aaPinOsm();
+  });
   $('copyPanel').onclick = () => copyAndFlash(panelLine(), $('copyPanel'));
   $('copyCoords').onclick = () => copyAndFlash(result.lat.toFixed(6) + ', ' + result.lng.toFixed(6), $('copyCoords'));
   $('copyLink').onclick = () => copyAndFlash(mapsUrl(result.lat, result.lng), $('copyLink'));
@@ -4500,6 +5202,7 @@ fillAreasText();
 renderResult();
 readUrl();
 renderSources();
+aaRestoreManual();
 restoreBldPref();
 restorePlacesPref();
 if (qp.get('selftest')){
