@@ -1,0 +1,29 @@
+name: apply-merge
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Unpack the merge archive
+        run: unzip -o _merge/v311-address-assistant-2026-12-29.zip
+      - name: Validate the data before publishing
+        run: python3 scripts/validate_data.py
+      - name: Commit and push
+        run: |
+          git config user.name iw-map-bot
+          git config user.email iw-map-bot@users.noreply.github.com
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Publish v3.11: address assistant panel, landmark order fix, block-centre and manual pin fallbacks"
+          git push
