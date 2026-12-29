@@ -13,7 +13,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Unpack the merge archive
-        run: unzip -o _merge/v311-address-assistant-2026-12-29.zip
+        run: unzip -o _merge/iw-map-finder-v3.11-address-assistant-f2e98b93.zip
       - name: Validate the data before publishing
         run: python3 scripts/validate_data.py
       - name: Commit and push
