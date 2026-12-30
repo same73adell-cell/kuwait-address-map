@@ -1142,6 +1142,7 @@ html[data-theme="dark"] .aa-pct b{color:#5fd7b9}
         <div class="note" data-i18n="aboutNote">Data © OpenStreetMap contributors (ODbL) and © Overture Maps Foundation (ODbL). Address search uses the free public Overpass API; address reading uses the free public Nominatim API. Both are shared volunteer services: results are cached here and queried one request at a time.</div>
         <details class="chg"><summary data-i18n="chgTitle">Changelog</summary>
           <ul class="chglist">
+            <li><b>v3.16</b><span data-i18n="chg316">One answer per address: the block is now part of the house number check, and the address check, the existence score, the assistant and the Show on map card print the same verdict from the same records.</span></li>
             <li><b>v3.15</b><span data-i18n="chg315">Phone app layer: installable on the phone, works offline from the data saved on it, a Directions button hands the route to the phone's own maps app, and the panel and map fit a phone screen.</span></li>
             <li><b>v3.14</b><span data-i18n="chg314">The house number now comes only from a record within 15 m.</span></li>
             <li><b>v3.13</b><span data-i18n="chg313">The three rules for the reverse lookup are in.</span></li>
@@ -1334,6 +1335,12 @@ const I18N = {
     checkYes:'House {h} on {st} is in the map data for {a} ({n} address recorded).',
     checkYesMany:'House {h} on {st} is in the map data for {a} ({n} addresses recorded).',
     checkNo:'House {h} on {st} is not in the map data for {a}.',
+    checkOtherBlock:'House {h} on {st} is in the map data for {a}, but only in {bl}, not {b}. The number is real; it is not recorded in {b}, and nothing was guessed to fill the gap.',
+    checkBlockUnknown:'House {h} on {st} is in the map data for {a}, but the data does not record its block, so {b} is not confirmed.',
+    scHouseOtherBlock:'House {h} on {st} is in the data, but in {bl}, not {b}, so the number is not confirmed for {b}.',
+    scHouseBlockUnknown:'House {h} on {st} is in the data, but its block is not recorded, so {b} is not confirmed.',
+    mHouseOtherBlock:'House {h} is recorded on {s}, but in {bl}, not {b}. Nothing is guessed to fill the gap.',
+    mHouseBlockUnknown:'House {h} is recorded on {s}, but the data does not record its block, so {b} is not confirmed.',
     checkNoStreet:'{st} is not in the map data for {a}.',
     checkMany:'This number appears {n} times on this street, so a match is not a single building.',
     checkCompleteness:'This area has {b} buildings, {h} with a house number ({pct}%).',
@@ -1601,6 +1608,12 @@ const I18N = {
     checkYes:'الرقم {h} في {st} موجود في بيانات الخريطة لمنطقة {a} ({n} عنوان مسجل).',
     checkYesMany:'الرقم {h} في {st} موجود في بيانات الخريطة لمنطقة {a} ({n} عناوين مسجلة).',
     checkNo:'الرقم ده مش موجود في بيانات الخريطة للمنطقة دي ({h} في {st}، {a}).',
+    checkOtherBlock:'المنزل {h} في {st} موجود في بيانات الخريطة لمنطقة {a}، لكن في {bl} بس، مش {b}. الرقم حقيقي، بس مش مسجّل في {b}، ومفيش حاجة اتخمّنت.',
+    checkBlockUnknown:'المنزل {h} في {st} موجود في بيانات الخريطة لمنطقة {a}، بس البيانات مش بتسجّل قطعته، فـ{b} مش متأكد.',
+    scHouseOtherBlock:'المنزل {h} في {st} موجود في البيانات، بس في {bl} مش {b}، فرقم المنزل مش متأكد لـ{b}.',
+    scHouseBlockUnknown:'المنزل {h} في {st} موجود في البيانات، بس قطعته مش مسجّلة، فـ{b} مش متأكد.',
+    mHouseOtherBlock:'المنزل {h} مسجّل في {s}، بس في {bl} مش {b}. مفيش حاجة اتخمّنت.',
+    mHouseBlockUnknown:'المنزل {h} مسجّل في {s}، بس البيانات مش بتسجّل قطعته، فـ{b} مش متأكد.',
     checkNoStreet:'{st} مش موجود في بيانات الخريطة للمنطقة دي ({a}).',
     checkMany:'الرقم ده متكرر {n} مرات في الشارع ده، فالمطابقة مش مبنى واحد.',
     checkCompleteness:'المنطقة فيها {b} مبنى، و{h} برقم منزل ({pct}%).',
@@ -3076,6 +3089,75 @@ function jaddaNumbers(pid){
 }
 function houseKey(v){ return normText(String(v == null ? '' : v)).replace(/\s+/g, ''); }
 
+/* ================= v3.16: one answer per address =================
+   The address index keeps the block with every address point. Before v3.16 the address check and
+   the existence score read a street's house numbers with the block thrown away, so a number
+   recorded in another block was reported as confirmed for the block that was typed, while the
+   "Show on map" card, which keeps the block, reported the same number as missing. Sameh saw the
+   two cards disagree on House 70, Street 16, Block 1, Sabahiya: that house is recorded on Street
+   16 in Block 3, so the check and the score were the ones that were wrong.
+   houseVerdict() is now the only place that answers "is this house number in the data for this
+   block". The check, the score, the assistant and the map card all print its verdict, so the page
+   cannot give two answers about one address. It never guesses: a number recorded in another block
+   is reported as exactly that, and a block the data does not record is reported as not confirmed. */
+function houseVerdict(rec, street, type, avenue, block, house){
+  const out = { state:'norec', key:null, n:0, hitBlocks:[], inBlockN:0 };
+  if (!rec || !street || !house) return out;
+  const key = findStreetKey(rec.streets || {}, street, type, avenue);
+  if (!key){ out.state = 'nostreet'; return out; }
+  out.key = key;
+  const want = houseKey(house);
+  const hit = (rec.streets[key] || []).find(r => houseKey(r[0]) === want);
+  if (!hit){ out.state = 'no'; return out; }
+  out.n = hit[1] || 1;
+  /* the blocks this street and house number is really recorded in, from the address points */
+  const seen = {};
+  let inB = 0;
+  (rec.points[key] || []).forEach(p => {
+    if (houseKey(p[0]) !== want) return;
+    const bk = String(p[3] == null ? '' : p[3]);
+    if (!bk) return;
+    seen[bk] = 1;
+    if (block && bk === String(block)) inB++;
+  });
+  out.hitBlocks = Object.keys(seen).sort((a, b) => (parseInt(a) - parseInt(b)) || a.localeCompare(b));
+  out.inBlockN = inB;
+  if (!block){ out.state = 'yes'; return out; }
+  if (inB){ out.state = 'yes'; return out; }
+  out.state = out.hitBlocks.length ? 'otherBlock' : 'blockUnknown';
+  return out;
+}
+/* the address record a card answers from: the same PACI id and the same merged group for the
+   check, the score and the map card, so they cannot answer from two different records either. */
+function areaRecordFor(area){
+  if (!area) return { pid:null, rec:null };
+  const cands = paciIdsForArea(area.en);
+  const pid = (lastPaciId && cands.some(f => String(f.id) === String(lastPaciId)))
+    ? lastPaciId : pickPaciId(area.en, result ? result.lat : null, result ? result.lng : null);
+  const grp = areaGroup(area.en);
+  return { pid:pid, rec: grp ? mergeAreaRecs(grp) : areaRec(pid) };
+}
+/* the parts one address is read as, taken the same way for every card */
+function addressParts(){
+  const streetRaw = ($('street').dataset.want || $('street').value || '').trim();
+  const stype = $('street').dataset.type || '';
+  const jEl = $('jadda');
+  const jadda = normNum((jEl && (jEl.dataset.want || jEl.value)) || '');
+  const placeholder = streetRaw === '1' && !!jadda;
+  return {
+    streetRaw:streetRaw, stype:stype, jadda:jadda, placeholder:placeholder,
+    street: placeholder ? jadda : streetRaw,
+    type: placeholder ? 'جادة' : stype,
+    avenue: placeholder ? '' : jadda,
+    block: normNum($('block').dataset.want || $('block').value || ''),
+    house: normNum($('house').value)
+  };
+}
+/* the blocks a number is recorded in, as the page writes a block */
+function blockListText(blocks){
+  return (blocks || []).map(b => t('blockN', { n:b })).join(LANG === 'ar' ? '، ' : ', ');
+}
+
 /* v3.9: the جادة verdict, in its own line, never merged with the street verdict.
    A house number found in the جادة records is real, and the sentence says in the same breath
    that it is weaker evidence than a street match. Returns what it found, for the headline. */
@@ -3210,16 +3292,21 @@ function checkAddressCore(){
     return;
   }
   const leftOut = (zoneGiven ? ' ' + t('checkNoZone', { z:zoneGiven }) : '');
-  const rows = rec.streets[key] || [];
-  const want = houseKey(house);
-  const hit = rows.find(r => houseKey(r[0]) === want);
-  if (hit){
-    const n = hit[1] || 1;
-    const inPart = rec.group ? partName(rec, (rec.src[key] || {})[String(want)]) : '';
+  /* v3.16: the block is part of the house verdict, so a number recorded in another block is
+     never reported as confirmed for this one. */
+  const hv = houseVerdict(rec, lookStreet, lookType, placeholder ? '' : aveGiven, blockVal, house);
+  if (hv.state === 'yes'){
+    const n = hv.n;
+    const inPart = rec.group ? partName(rec, (rec.src[key] || {})[String(houseKey(house))]) : '';
     box.textContent = t(n > 1 ? 'checkYesMany' : 'checkYes', { h:house, st:streetLabel2(lookStreet, lookType), a:aName, n:n })
       + (inPart ? ' ' + t('checkFoundIn', { p:inPart }) : '');
     box.className = 'status ok';
     det.textContent = (n > 1 ? t('checkMany', { n:n }) : completeness) + leftOut;
+  } else if (hv.state === 'otherBlock' || hv.state === 'blockUnknown'){
+    box.textContent = t(hv.state === 'otherBlock' ? 'checkOtherBlock' : 'checkBlockUnknown',
+      { h:house, st:streetLabel2(lookStreet, lookType), a:aName, b:t('blockN', { n:blockVal }), bl:blockListText(hv.hitBlocks) });
+    box.className = 'status no';
+    det.textContent = completeness + leftOut;
   } else {
     box.textContent = t('checkNo', { h:house, st:streetLabel2(lookStreet, lookType), a:aName })
       + (rec.group ? ' ' + t('checkNoInGroup', { n:rec.parts.length }) : '');
@@ -3974,7 +4061,12 @@ function aaMissing(sc, a){
   }
   const hl = ln('bHouse');
   if (a.house && hl){
-    if (!hl.ok){
+    if (!hl.ok && (hl.st === 'otherBlock' || hl.st === 'blockUnknown')){
+      /* v3.16: the number is recorded on the street but not in this block, and the line says so
+         instead of calling the number missing */
+      out.push(at(hl.st === 'otherBlock' ? 'mHouseOtherBlock' : 'mHouseBlockUnknown',
+        { h:a.house, s:aaStreetLabel(a), b:a.block, bl:blockListText(hl.blocks) }));
+    } else if (!hl.ok){
       const pct = (sc && sc.rec && sc.rec.pct != null) ? sc.rec.pct : null;
       out.push(at('mHouseNo', { h:a.house, s:aaStreetLabel(a) })
         + (pct != null ? at('mHousePct', { p:pct }) : ''));
@@ -4534,7 +4626,9 @@ I18N.en.chg314 = 'The house number now comes only from a record within 15 m. A r
 I18N.ar.chg313 = 'قواعد البحث العكسي الثلاثة اللي اتفقنا عليها بقت شغالة. أقرب سجل عنوان بقى بالمسافة: في حدود 30 متر يجوز يدخل الشارع ورقم المنزل في الإجابة، وبين 30 و50 متر الشارع بس، وأبعد من 50 متر ما يدخلش منه حاجة - والسطر دايمًا بيقول إن الشارع ورقم المنزل بتاع السجل مش بتاع النقطة، مع المسافة والمصدر. النقطة اللي على 25 متر أو أقل من حد قطعة مش بتتحسب جوّاها: الصفحة بتقول بُعدها كام، وأقرب قطعة إيه، وبتنزّل النسبة تحت المستوى المحقق. ولو حدين من حدود القطع متداخلين، بيتعرض الأصغر وبيتقال اسم القطعة التانية اللي فيها النقطة كمان. كل جزء - المنطقة والقطعة والشارع ورقم المنزل - بقى بيبيّن جاي منين وبياخد كام، والنسبة بتسمّي أضعف مستوى فيها، فسجل على 12 متر ما يبقاش زي حاجة النقطة نفسها محققاها. ولا حاجة بتتقدّر، وحدود المبنى لسه مش رقم منزل، ومفيش أي تحميل جديد: البحث بنفس السرعة.';
 I18N.ar.chg314 = 'رقم المنزل بقى مايجيش غير من سجل في حدود 15 متر. السجل بين 15 و30 متر لسه بيدي اسم الشارع، لكن رقم منزله مش مستخدم والكارت بيقول السبب؛ ونطاقات الشارع زي ما هي - نص الوزن في حدود 30 متر، وربع بين 30 و50 متر، ولا حاجة بعد 50 متر. سامح حدد قاعدة الـ15 متر للمناطق المتزحمة اللي الـ30 متر فيها ممكن يبقوا بيتين أو تلاتة.';
 I18N.en.chg315 = 'Phone app layer: the page installs on the phone and opens like an app; the address data is saved on the phone, so reading an address and checking it works offline; a Directions button hands the route to the phone\'s own maps app; and the panel and the map fit a phone screen.';
+I18N.en.chg316 = 'One answer per address. The address check and the existence score read a street\'s house numbers with the block thrown away, so a number recorded in another block was called confirmed while the Show on map card, which keeps the block, called the same number missing - House 70, Street 16, Block 1, Sabahiya was one of them, and that house is recorded in Block 3. The block is now part of the house verdict: houseVerdict() is the one place that answers it, and the address check, the existence score, the address assistant and the Show on map card all print its sentence. A number recorded in another block is reported as exactly that, naming the blocks; a block the data does not record is reported as not confirmed; and neither is ever counted as a confirmation, so the score stays below 95 when the house number is not confirmed for the block that was typed.';
 I18N.ar.chg315 = 'طبقة تطبيق الموبايل: الصفحة بقت تتحمّل على الموبايل وتفتح زي التطبيقات، وبيانات العناوين بتتحفظ على الموبايل فقراءة العنوان وفحصه بيشتغلوا أوفلاين، وزرار «الاتجاهات» بيسلّم الطريق لتطبيق الخرائط على الموبايل، واللوحة والخريطة بقوا مظبوطين على شاشة الموبايل.';
+I18N.ar.chg316 = 'إجابة واحدة لكل عنوان. فحص العنوان ونسبة الوجود كانوا بيقروا أرقام المنازل في الشارع من غير القطعة، فالرقم المسجّل في قطعة تانية كان بيتقال عليه «متأكد» في حين كارت «اعرض على الخريطة»، اللي بيحتفظ بالقطعة، كان بيقول إنه مش موجود - ومنهم منزل 70 شارع 16 قطعة 1 الصباحية، والمنزل ده مسجّل في القطعة 3. القطعة بقت جزء من حكم رقم المنزل: houseVerdict() بقى المكان الوحيد اللي بيرد على السؤال ده، وفحص العنوان ونسبة الوجود ومساعد العناوين وكارت الخريطة كلهم بيطبعوا نفس الجملة. الرقم المسجّل في قطعة تانية بيتقال عليه كده بالظبط مع تسمية القطع، والقطعة اللي البيانات مش بتسجّلها بتتقال غير مؤكدة، ومفيش أي منهم بيتحسب تأكيد، فالنسبة تفضل تحت 95 لما رقم المنزل مش متأكد للقطعة المكتوبة.';
 const CX_R = 300;            /* how far a neighbouring address record may be, in metres */
 const CX_EDGE = 25;          /* within this distance of a block outline's edge the block is not confirmed */
 const CX_REC_HOUSE = 15;     /* within this distance a record's house number may enter the answer */
@@ -5214,9 +5308,11 @@ function existenceScore(){
   if (!house){ add('bHouse', false, 0, 0, t('scNeedHouse'), true); }
   else if (!key){ add('bHouse', false, 0, 0, t('scNeedStreetFirst'), true); }
   else {
-    hit = rows.find(r => houseKey(r[0]) === houseKey(house)) || null;
-    if (hit){
-      hitN = hit[1] || 1;
+    /* v3.16: the same verdict the address check prints, with the block taken into account */
+    const hv = houseVerdict(rec, street, streetType, placeholder ? '' : ave, normNum(block), house);
+    if (hv.state === 'yes'){
+      hit = rows.find(r => houseKey(r[0]) === houseKey(house)) || null;
+      hitN = hv.n;
       const pts = hitN === 1 ? SC.house : SC.house - Math.min(18, 3 * (hitN - 1));
       add('bHouse', true, pts, SC.house, t(hitN === 1 ? 'scHouseOnce' : 'scHouseMany', { h:house, n:hitN, st:streetLabel2(street, streetType) }));
       earned += pts; max += SC.house;
@@ -5224,7 +5320,13 @@ function existenceScore(){
       const cov = rec.pct == null ? 10 : rec.pct;
       const w = Math.min(1, Math.max(0.1, cov / 100));
       const maxEff = Math.max(1, Math.round(SC.house * w));
-      add('bHouse', false, 0, maxEff, t('scHouseNone', { h:house, st:streetLabel2(street, streetType), pct:cov, pts:maxEff }));
+      const other = (hv.state === 'otherBlock' || hv.state === 'blockUnknown');
+      add('bHouse', false, 0, maxEff, other
+        ? t(hv.state === 'otherBlock' ? 'scHouseOtherBlock' : 'scHouseBlockUnknown',
+            { h:house, st:streetLabel2(street, streetType), b:t('blockN', { n:normNum(block) }), bl:blockListText(hv.hitBlocks) })
+        : t('scHouseNone', { h:house, st:streetLabel2(street, streetType), pct:cov, pts:maxEff }));
+      lines[lines.length - 1].st = hv.state;
+      lines[lines.length - 1].blocks = hv.hitBlocks;
       max += maxEff;
     }
   }
@@ -5354,8 +5456,11 @@ async function applyScorePin(){
   /* v3.4: the address index carries the coordinate of every address point, so the pin comes
      from the same data as the score instead of from a separate building query. */
   const rec = areaRec(sc.pid);
+  /* v3.16: the same house number can stand in more than one block, so the pin follows the block
+     that was typed when the data carries it */
+  const blk = normNum(($('block').dataset.want || $('block').value) || '');
   const rows = ((rec && rec.points && sc.key) ? (rec.points[sc.key] || []) : [])
-    .filter(p => houseKey(p[0]) === want)
+    .filter(p => houseKey(p[0]) === want && (!blk || String(p[3]) === String(blk)))
     .map(p => [p[3], sc.key, p[0], p[1], p[2]]);
   scorePinFor = sig;
   clearScorePins();
@@ -5850,21 +5955,53 @@ function showMatch(){
   if (b && s && h){
     /* v3.4.2: say how many records carry this number instead of claiming one building */
     const hits = idx.filter(r => r[0] === b && r[1] === s && r[2] === h);
-    if (hits.length){
-      const hit = hits[0];
-      flags = { area:true, block:true, street:true, house:true };
-      setPin(hit[3], hit[4], 'exact', lineEn(b, s, h), lineAr(b, s, h));
-      map.setView([hit[3], hit[4]], 18, { animate:false });
+    /* v3.16: this card and the address check used two different sets of records - this one the
+       live Overpass list, which keeps the block, and the check the address index, which used to
+       throw the block away - and they disagreed about the same house. The verdict now comes from
+       houseVerdict(), the one place the check, the score and the assistant also read, so the two
+       cards print the same sentence. The live list still places the pin when it has the point. */
+    const parts = addressParts();
+    const arec = areaRecordFor(currentArea);
+    const hv = arec.rec
+      ? houseVerdict(arec.rec, parts.street || s, parts.type, parts.avenue, parts.block || b, parts.house || h)
+      : null;
+    if (hv && hv.state === 'yes'){
+      const blk = parts.block || b;
+      const pts = ((arec.rec.points && hv.key) ? (arec.rec.points[hv.key] || []) : [])
+        .filter(x => houseKey(x[0]) === houseKey(h) && (!blk || String(x[3]) === String(blk)));
+      if (pts.length){
+        const lat = pts.reduce((x, y) => x + y[1], 0) / pts.length, lng = pts.reduce((x, y) => x + y[2], 0) / pts.length;
+        flags = { area:true, block:true, street:true, house:true };
+        setPin(lat, lng, 'exact', lineEn(b, s, h), lineAr(b, s, h));
+        map.setView([lat, lng], 18, { animate:false });
+      } else if (hits.length){
+        const hit = hits[0];
+        flags = { area:true, block:true, street:true, house:true };
+        setPin(hit[3], hit[4], 'exact', lineEn(b, s, h), lineAr(b, s, h));
+        map.setView([hit[3], hit[4]], 18, { animate:false });
+      }
       /* v3.4.3: the count comes from the score itself, so this line and the
          RESULT & EXISTENCE line can never show two different numbers for the
          same address. One count, one place. */
-      let nHit = hits.length;
+      let nHit = hv.n || hits.length || 1;
       try { const scx = existenceScore(); if (scx && scx.hit && scx.hitN > 0) nHit = scx.hitN; } catch (e3) {}
       setStatus('matchStatus', nHit === 1 ? t('stExact') : t('stExactMany', { n:nHit, h:h }), 'ok');
       return;
     }
-    const near = idx.filter(r => r[0] === b && r[1] === s).map(r => r[2]).sort((x, y) => (parseInt(x) - parseInt(y)));
-    note = t('stHouseMissing', { h:h, b:b, s:streetLabel(s), list: near.length ? near.slice(0, 30).join(', ') + (near.length > 30 ? ' …' : '') : t('stHouseNone') });
+    if (hv && (hv.state === 'otherBlock' || hv.state === 'blockUnknown')){
+      /* the number is real and on this street, but not in the block that was typed: the same
+         sentence the address check prints, and the map still moves to the street */
+      note = t(hv.state === 'otherBlock' ? 'checkOtherBlock' : 'checkBlockUnknown',
+        { h:h, st:streetLabel2(parts.street || s, parts.type), a:aEn, b:t('blockN', { n:parts.block || b }), bl:blockListText(hv.hitBlocks) });
+    } else if (hv && hv.state === 'no'){
+      /* the same words as the address check, with the numbers this street does carry */
+      const near0 = idx.filter(r => r[0] === b && r[1] === s).map(r => r[2]).sort((x, y) => (parseInt(x) - parseInt(y)));
+      note = t('checkNo', { h:h, st:streetLabel2(parts.street || s, parts.type), a:aEn })
+        + ' ' + t('stHouseMissing', { h:h, b:b, s:streetLabel(s), list: near0.length ? near0.slice(0, 30).join(', ') + (near0.length > 30 ? ' …' : '') : t('stHouseNone') });
+    } else {
+      const near = idx.filter(r => r[0] === b && r[1] === s).map(r => r[2]).sort((x, y) => (parseInt(x) - parseInt(y)));
+      note = t('stHouseMissing', { h:h, b:b, s:streetLabel(s), list: near.length ? near.slice(0, 30).join(', ') + (near.length > 30 ? ' …' : '') : t('stHouseNone') });
+    }
   }
   if (b && s){
     const rows = idx.filter(r => r[0] === b && r[1] === s);
