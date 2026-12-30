@@ -1,0 +1,63 @@
+/* IW MAP FINDER v3.15 — phone app layer (PWA).
+   Everything here is additive: it styles only the blocks pwa.js inserts. */
+
+/* offline chip, inside the map's search block */
+.pwa-net{display:flex;align-items:center;gap:7px;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);color:var(--amber);border-radius:999px;padding:5px 11px;margin:0 0 7px;font-size:11.5px;font-weight:800;line-height:1.3}
+html[data-theme="dark"] .pwa-net{background:rgba(168,98,10,.22);color:#f0b26b}
+.pwa-net .pwa-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.pwa-net span{font-weight:700;opacity:.92}
+.pwa-net[hidden]{display:none!important}
+
+/* install card */
+.pwa-install .pwa-body,.pwa-off .pwa-body{font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.6}
+.pwa-install .pwa-note,.pwa-off .pwa-note{font-size:11px;font-weight:600;color:var(--muted);margin-top:8px;line-height:1.55}
+.pwa-install[hidden],.pwa-off[hidden]{display:none!important}
+
+/* offline card */
+.pwa-off .pwa-stat{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.pwa-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--ink-2);border:1px solid var(--line)}
+.pwa-chip.ok{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent)}
+html[data-theme="dark"] .pwa-chip.ok{background:rgba(14,124,102,.2);color:#5fd7b9;border-color:rgba(78,208,176,.3)}
+.pwa-chip.wait{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
+html[data-theme="dark"] .pwa-chip.wait{background:rgba(168,98,10,.2);color:#f0b26b}
+
+/* directions: the big one in the result card */
+.pwa-dirs{display:flex;align-items:center;gap:10px;margin:11px 0 2px}
+.pwa-dirs[hidden]{display:none!important}
+a.pwa-dirs-btn{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:48px;padding:11px 14px;border-radius:12px;background:var(--red);color:#fff;font-size:15px;font-weight:800;text-decoration:none;border:1.5px solid var(--red);box-shadow:0 6px 16px -8px rgba(200,16,46,.9)}
+a.pwa-dirs-btn:active{transform:translateY(1px)}
+a.pwa-dirs-btn svg{width:18px;height:18px;flex:0 0 auto}
+.pwa-dirs-note{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.35;max-width:96px}
+
+/* directions: the compact one on the map's address bar */
+.pwa-abar{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pwa-abar[hidden]{display:none!important}
+a.pwa-abar-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:800;text-decoration:none;border:1.5px solid var(--red)}
+a.pwa-abar-btn svg{width:15px;height:15px}
+.pwa-abar-note{font-size:10px;font-weight:700;color:var(--muted)}
+
+/* phone: bigger touch targets and a 16px field so the phone does not zoom the page */
+@media (max-width:820px){
+  input[type=text],select,textarea,#shipment,#address,#area,#house,#q{font-size:16px!important}
+  button{min-height:40px}
+  .pick button{min-height:36px}
+  #qBtn{width:40px;height:40px;min-width:40px}
+  .btnrow button{padding:10px 13px}
+  a.pwa-dirs-btn{min-height:52px;font-size:16px}
+  a.pwa-abar-btn{min-height:44px;font-size:14px;padding:9px 16px}
+  .pwa-dirs{flex-direction:column;align-items:stretch;gap:5px}
+  .pwa-dirs-note{max-width:none;text-align:center;font-size:11px}
+  #covPill{max-width:calc(100% - 150px)}
+}
+
+/* layers: on a phone the layer box folds into one button so the map stays open */
+.pwa-layers{display:none}
+@media (max-width:820px){
+  .pwa-layers{display:inline-flex;align-items:center;gap:6px;position:absolute;top:58px;right:12px;z-index:522;
+    background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--ink);box-shadow:var(--shadow);min-height:36px}
+  .pwa-layers:after{content:"▾";font-size:10px;color:var(--muted)}
+  .pwa-layers.on:after{content:"▴"}
+  .lbox{display:none}
+  .lbox.pwa-open{display:block;top:102px;right:12px}
+}
